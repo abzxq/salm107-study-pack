@@ -1,0 +1,1481 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الحقيبة الدراسية المكثفة التفاعلية حسب الأولوية — أخلاقيات المهنة (سلم 107)</title>
+  <style>
+    /* ===== 4 Persistent Offline Themes: Paper/Light, Reading/Sepia (#f4ecd8), Dark (#1e1e1e), OLED (#000000) ===== */
+    html[data-theme="light"] {
+      --bg: #f5f6f8;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --text: #111827;
+      --text-muted: #4b5563;
+      --border: #d1d5db;
+      --border-strong: #9ca3af;
+      --accent: #3730a3;
+      --accent-fg: #ffffff;
+      --accent-soft: #e0e7ff;
+      --accent-soft-fg: #1e1b4b;
+      --opt-bg: #ffffff;
+      --opt-hover: #f3f4f6;
+      --correct-bg: #dcfce7;
+      --correct-border: #16a34a;
+      --correct-fg: #14532d;
+      --wrong-bg: #fee2e2;
+      --wrong-border: #dc2626;
+      --wrong-fg: #7f1d1d;
+      --exp-bg: #eef2ff;
+      --exp-border: #4f46e5;
+      --exp-fg: #1e1b4b;
+      --star-bg: #fef3c7;
+      --star-fg: #92400e;
+      --table-stripe: #f8fafc;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.07);
+    }
+
+    html[data-theme="sepia"] {
+      --bg: #f4ecd8;
+      --surface: #fbf6e8;
+      --surface-alt: #efe3c6;
+      --text: #2c1e11;
+      --text-muted: #5c4632;
+      --border: #d3c2a3;
+      --border-strong: #b39c74;
+      --accent: #8b4513;
+      --accent-fg: #fffaf0;
+      --accent-soft: #ead9b7;
+      --accent-soft-fg: #4a2508;
+      --opt-bg: #fdf9ef;
+      --opt-hover: #efe3c8;
+      --correct-bg: #d7ebd2;
+      --correct-border: #2e7d32;
+      --correct-fg: #143d17;
+      --wrong-bg: #f6d4ce;
+      --wrong-border: #c62828;
+      --wrong-fg: #5f1212;
+      --exp-bg: #efe5cd;
+      --exp-border: #8b5a2b;
+      --exp-fg: #3b2612;
+      --star-bg: #f2dfb3;
+      --star-fg: #6b3e07;
+      --table-stripe: #f5ebd4;
+      --shadow: 0 1px 3px rgba(60, 40, 15, 0.08);
+    }
+
+    html[data-theme="dark"] {
+      --bg: #1e1e1e;
+      --surface: #27272a;
+      --surface-alt: #323236;
+      --text: #e5e7eb;
+      --text-muted: #a1a1aa;
+      --border: #3f3f46;
+      --border-strong: #52525b;
+      --accent: #6366f1;
+      --accent-fg: #ffffff;
+      --accent-soft: #26254c;
+      --accent-soft-fg: #c7d2fe;
+      --opt-bg: #2c2c30;
+      --opt-hover: #38383e;
+      --correct-bg: #133823;
+      --correct-border: #22c55e;
+      --correct-fg: #dcfce7;
+      --wrong-bg: #3f181c;
+      --wrong-border: #ef4444;
+      --wrong-fg: #fee2e2;
+      --exp-bg: #1f2437;
+      --exp-border: #818cf8;
+      --exp-fg: #e0e7ff;
+      --star-bg: #42300b;
+      --star-fg: #fde68a;
+      --table-stripe: #2d2d32;
+      --shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+    }
+
+    html[data-theme="oled"] {
+      --bg: #000000;
+      --surface: #0b0b0b;
+      --surface-alt: #161616;
+      --text: #ebebeb;
+      --text-muted: #a3a3a3;
+      --border: #262626;
+      --border-strong: #404040;
+      --accent: #818cf8;
+      --accent-fg: #000000;
+      --accent-soft: #13132b;
+      --accent-soft-fg: #c7d2fe;
+      --opt-bg: #0f0f0f;
+      --opt-hover: #1c1c1c;
+      --correct-bg: #062814;
+      --correct-border: #22c55e;
+      --correct-fg: #bbf7d0;
+      --wrong-bg: #2b090d;
+      --wrong-border: #f87171;
+      --wrong-fg: #fecaca;
+      --exp-bg: #0c1222;
+      --exp-border: #6366f1;
+      --exp-fg: #c7d2fe;
+      --star-bg: #291d04;
+      --star-fg: #fcd34d;
+      --table-stripe: #111111;
+      --shadow: none;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      direction: rtl;
+      text-align: right;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, -apple-system, 'Segoe UI', Tahoma, Arial, sans-serif;
+      font-size: var(--base-font, 16px);
+      line-height: 1.7;
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+
+    /* Sticky Top Header */
+    .sticky-top {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .top-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 1rem;
+      margin: 0;
+    }
+
+    .theme-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      align-items: center;
+    }
+
+    .theme-btn {
+      font-family: inherit;
+      font-size: 0.77rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .theme-btn:hover { border-color: var(--accent); }
+    .theme-btn.active {
+      background: var(--accent);
+      color: var(--accent-fg);
+      border-color: var(--accent);
+    }
+
+    /* Mode Tabs + Live Score Bar */
+    .tabs-score-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .mode-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tab-btn {
+      font-family: inherit;
+      font-size: 0.81rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-alt);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: var(--accent-fg);
+      border-color: var(--accent);
+    }
+
+    .score-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.77rem;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+    }
+
+    .badge-correct { background: var(--correct-bg); border-color: var(--correct-border); color: var(--correct-fg); }
+    .badge-wrong { background: var(--wrong-bg); border-color: var(--wrong-border); color: var(--wrong-fg); }
+
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      background: var(--surface-alt);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.25s ease;
+    }
+
+    .main-wrap {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 16px 14px 64px;
+    }
+
+    /* Study Notes Styling across all 4 themes */
+    .study-notes-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .study-notes-panel h2 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--accent-soft-fg);
+      background: var(--accent-soft);
+      border-right: 5px solid var(--accent);
+      padding: 9px 13px;
+      border-radius: 8px;
+      margin: 22px 0 12px 0;
+    }
+
+    .study-notes-panel h2:first-child { margin-top: 6px; }
+
+    .study-notes-panel h3 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      background: var(--surface-alt);
+      border-right: 4px solid var(--accent);
+      padding: 7px 11px;
+      border-radius: 6px;
+      margin: 18px 0 10px 0;
+      color: var(--text);
+    }
+
+    .study-notes-panel h4 {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin: 14px 0 6px 0;
+    }
+
+    .study-notes-panel p { margin: 6px 0 10px; }
+    .study-notes-panel ul, .study-notes-panel ol { margin: 6px 0 12px; padding-right: 22px; }
+    .study-notes-panel li { margin-bottom: 5px; }
+    .study-notes-panel hr { border: 0; border-top: 1px solid var(--border); margin: 18px 0; }
+    .study-notes-panel code {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 0.88em;
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+    }
+
+    .callout {
+      background: var(--exp-bg);
+      border-right: 4px solid var(--exp-border);
+      color: var(--exp-fg);
+      padding: 10px 14px;
+      border-radius: 8px;
+      margin: 10px 0 14px;
+    }
+    .callout-title { font-weight: 800; font-size: 0.85rem; margin-bottom: 4px; }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 10px 0 16px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      line-height: 1.55;
+    }
+
+    th {
+      background: var(--accent-soft);
+      color: var(--accent-soft-fg);
+      font-weight: 800;
+      padding: 8px 10px;
+      border-bottom: 2px solid var(--border-strong);
+      border-left: 1px solid var(--border);
+      text-align: right;
+    }
+
+    td {
+      padding: 7px 10px;
+      border-bottom: 1px solid var(--border);
+      border-left: 1px solid var(--border);
+      vertical-align: top;
+      color: var(--text);
+    }
+
+    tbody tr:nth-child(even) td { background: var(--table-stripe); }
+
+    /* Quiz Controls & Cards */
+    .controls-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .filters-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+    }
+
+    .field-group { display: flex; flex-direction: column; gap: 4px; }
+    .field-label { font-size: 0.78rem; font-weight: 700; color: var(--text-muted); }
+
+    select, input[type="search"] {
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.88rem;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--opt-bg);
+      color: var(--text);
+      outline: none;
+    }
+    select:focus, input[type="search"]:focus { border-color: var(--accent); }
+
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 6px;
+      border-top: 1px solid var(--border);
+    }
+
+    .btn-group { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .btn {
+      font-family: inherit;
+      font-size: 0.83rem;
+      font-weight: 700;
+      padding: 7px 13px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-alt);
+      color: var(--text);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .btn:hover { border-color: var(--accent); }
+    .btn-primary { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+    .btn-danger { background: var(--wrong-bg); color: var(--wrong-fg); border-color: var(--wrong-border); }
+
+    .unit-header {
+      margin: 20px 0 12px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--accent-soft-fg);
+      border-right: 5px solid var(--accent);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .unit-header h2 { margin: 0; font-size: 1rem; font-weight: 800; }
+    .unit-stat { font-size: 0.8rem; font-weight: 700; }
+
+    .q-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+    .q-card.state-correct { border-color: var(--correct-border); }
+    .q-card.state-wrong { border-color: var(--wrong-border); }
+
+    .q-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 10px;
+      font-size: 0.77rem;
+      color: var(--text-muted);
+    }
+    .q-tags { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .tag {
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .tag-priority {
+      background: var(--star-bg);
+      color: var(--star-fg);
+      border-color: transparent;
+      font-weight: 700;
+    }
+
+    .q-stem {
+      font-size: 1.04rem;
+      font-weight: 700;
+      margin: 0 0 13px 0;
+      line-height: 1.65;
+      color: var(--text);
+    }
+
+    .options-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    .opt-btn {
+      width: 100%;
+      text-align: right;
+      font-family: inherit;
+      font-size: 0.95rem;
+      line-height: 1.55;
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border);
+      background: var(--opt-bg);
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      transition: background-color 0.12s ease, border-color 0.12s ease;
+    }
+    .opt-btn:hover:not(:disabled) { background: var(--opt-hover); border-color: var(--accent); }
+    .opt-btn:disabled { cursor: default; }
+
+    .opt-letter {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      font-weight: 800;
+      font-size: 0.86rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+    .opt-text { flex: 1; min-width: 0; }
+    .opt-icon { flex-shrink: 0; font-weight: 800; font-size: 1rem; margin-right: auto; }
+
+    .opt-btn.is-correct {
+      background: var(--correct-bg) !important;
+      border-color: var(--correct-border) !important;
+      color: var(--correct-fg) !important;
+      font-weight: 700;
+    }
+    .opt-btn.is-correct .opt-letter { background: var(--correct-border); border-color: var(--correct-border); color: #fff; }
+
+    .opt-btn.is-wrong {
+      background: var(--wrong-bg) !important;
+      border-color: var(--wrong-border) !important;
+      color: var(--wrong-fg) !important;
+    }
+    .opt-btn.is-wrong .opt-letter { background: var(--wrong-border); border-color: var(--wrong-border); color: #fff; }
+
+    .q-footer {
+      margin-top: 11px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .show-ans-btn {
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 7px;
+      border: 1px dashed var(--border-strong);
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+    .show-ans-btn:hover { border-color: var(--accent); color: var(--text); }
+
+    .retry-one-btn {
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .explanation-box {
+      margin-top: 11px;
+      padding: 11px 13px;
+      border-radius: 9px;
+      background: var(--exp-bg);
+      border-right: 4px solid var(--exp-border);
+      color: var(--exp-fg);
+      font-size: 0.9rem;
+      line-height: 1.65;
+    }
+    .explanation-title { font-weight: 800; font-size: 0.82rem; margin-bottom: 3px; display: block; }
+
+    .empty-state {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 32px 20px;
+      text-align: center;
+      color: var(--text-muted);
+    }
+
+    @media (min-width: 680px) {
+      .options-list { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 600px) {
+      .top-inner { padding: 8px 10px; }
+      .brand-title { font-size: 0.9rem; }
+      .theme-btn { font-size: 0.72rem; padding: 4px 8px; }
+      .study-notes-panel { padding: 13px 12px; }
+      .q-card { padding: 13px 12px; }
+      .q-stem { font-size: 0.97rem; }
+      .opt-btn { font-size: 0.91rem; padding: 9px 10px; }
+    }
+  </style>
+  <script>
+    (function() {
+      try {
+        var t = localStorage.getItem('salm107_quiz_theme');
+        if (t && ['light', 'sepia', 'dark', 'oled'].indexOf(t) !== -1) {
+          document.documentElement.setAttribute('data-theme', t);
+        }
+        var fs = localStorage.getItem('salm107_quiz_fontsize');
+        if (fs) document.documentElement.style.setProperty('--base-font', fs + 'px');
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+
+  <!-- Sticky Header: Theme Switcher + View Mode Tabs + Score Counter + Progress Bar -->
+  <header class="sticky-top">
+    <div class="top-inner">
+      <div class="top-row">
+        <h1 class="brand-title">الحقيبة الدراسية المكثفة حسب الأولوية — سلم 107</h1>
+        <div class="theme-switcher" role="group" aria-label="تغيير السمة">
+          <button type="button" class="theme-btn" data-set-theme="light" onclick="setTheme('light')">ورقي / فاتح</button>
+          <button type="button" class="theme-btn" data-set-theme="sepia" onclick="setTheme('sepia')">قراءة / كتاب</button>
+          <button type="button" class="theme-btn" data-set-theme="dark" onclick="setTheme('dark')">داكن</button>
+          <button type="button" class="theme-btn" data-set-theme="oled" onclick="setTheme('oled')">أسود OLED</button>
+          <button type="button" class="theme-btn" onclick="changeFontSize(1)" title="تكبير الخط">A+</button>
+          <button type="button" class="theme-btn" onclick="changeFontSize(-1)" title="تصغير الخط">A-</button>
+        </div>
+      </div>
+
+      <div class="tabs-score-row">
+        <div class="mode-tabs" role="tablist">
+          <button type="button" class="tab-btn active" data-tab="both" onclick="setViewMode('both')">📖 الحقيبة كاملة (الملخص + الاختبار 82 سؤالاً)</button>
+          <button type="button" class="tab-btn" data-tab="quiz" onclick="setViewMode('quiz')">📝 الاختبار التفاعلي فقط (82 سؤالاً A–D)</button>
+          <button type="button" class="tab-btn" data-tab="notes" onclick="setViewMode('notes')">📚 الملخص والمقارنات فقط</button>
+        </div>
+        <div class="score-badges">
+          <span class="badge" id="scoreMainBadge">النتيجة: 0 / 0 (0%)</span>
+          <span class="badge badge-correct" id="correctBadge">صحيح: 0</span>
+          <span class="badge badge-wrong" id="wrongBadge">خطأ: 0</span>
+        </div>
+      </div>
+
+      <div class="progress-track" aria-label="شريط التقدم في أسئلة الحقيبة">
+        <div class="progress-fill" id="progressBarFill"></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+
+    <!-- Part 1: Priority Summary + Must-Know List + Comparison Tables + Memory Aids -->
+    <section id="notesSection" class="study-notes-panel">
+      <div class="callout callout-tip"><div class="callout-title">نصيحة ذهبية</div><p>رُتبت هذه الحقيبة <strong>تنازلياً من الأكثر وروداً في الاختبارات النهائية إلى الأقل وروداً</strong>، وبألفاظ <strong>ملخص الكتاب المقرر حرفياً</strong> دون أي زيادة خارجية، مع إضافة المصطلحات الإنجليزية للمفاهيم الرئيسة فقط.</p></div>
+
+<hr />
+<h2>القسم الأول: الملخص الشامل المرتب حسب الأولوية (Priority-Ranked Summary)</h2>
+<h3>الأولوية (1): الوحدة الثانية عشرة — المخالفات الشرعية في المهنة (<code>14.7%</code> | 97 ظهوراً 🔥)</h3>
+<h4>1. الفساد الإداري (Administrative Corruption)</h4>
+<ul>
+<li><strong>تعريفه:</strong> متاجرة الموظف بالوظيفة التي يشغلها واستغلال النفوذ لغير الأهداف النظامية الموجودة من أجلها، وهو من أشد ما يصيب المؤسسات لأن نجاحها أو فشلها مرهون بسياستها الإدارية.</li>
+<li><strong>أنواعه (أربع مجموعات — موضع سؤال دائم):</strong>
+  1. <strong>الانحرافات التنظيمية</strong> <em>(تتعلق بصفة أساسية بالعمل أثناء تأدية المهام)</em>:<ul>
+<li>عدم التزام الموظف بأوامر وتعليمات رؤسائه في العمل.</li>
+<li>امتناع الموظف عن أداء العمل.</li>
+<li>إفشاء أسرار العمل.
+  2. <strong>الانحرافات السلوكية</strong> <em>(تتعلق بمسلك الموظف الشخصي وتصرفه)</em>:</li>
+<li><strong>عدم المحافظة على كرامة الوظيفة:</strong> ارتكاب فعل مخل بالحياء في العمل كاستعمال المخدرات وجرائم غير أخلاقية.</li>
+<li><strong>سوء استعمال السلطة:</strong> تقديم الخدمات الشخصية وتسهيل الأمور في منح أقارب أو معارف.</li>
+<li><strong>الوساطة:</strong> مساعدة شخص للحصول على حق ليس له أو إعفائه من حق يجب عليه.
+  3. <strong>الانحرافات المالية</strong> <em>(تتصل بسير العمل المنوط بالموظف مالياً)</em>:</li>
+<li>مخالفة القواعد المالية.</li>
+<li><strong>استغلال المنصب:</strong> تسخير الوظيفة للانتفاع من الأعمال الموكلة إليه في <strong>فرض بعض المال على المستفيدين بغير حق</strong>.</li>
+<li><strong>الإسراف في استخدام المال العام:</strong> تبديد الأموال العامة في الإنفاق على الأبنية والأثاث، والمبالغة في استخدام المقتنيات العامة في الأمور الشخصية وإقامة الحفلات.
+  4. <strong>الانحرافات الجنائية</strong> <em>(أشدها جرماً)</em>: <strong>الرشوة</strong>، و<strong>اختلاس المال العام</strong>، و<strong>التزوير</strong>.</li>
+</ul>
+</li>
+<li><strong>وسائل علاجه:</strong> (1) ترسيخ أخلاقيات المهنة وأهمها <strong>الأمانة والقوة</strong> ﴿إِنَّ خَيْرَ مَنِ اسْتَأْجَرْتَ الْقَوِيُّ الْأَمِينُ﴾، (2) تعظيم الله واستحضار مراقبته، (3) وضع الأنظمة واللوائح للمراقبة والمحاسبة والمساءلة، (4) <strong>إنشاء الهيئة الوطنية لمكافحة الفساد</strong> بالمملكة للتحري عن أوجه الفساد المالي والإداري <em>(أهم وسيلة مؤسسية اتخذتها المملكة)</em>.</li>
+</ul>
+<h4>2. السرقة والرشوة (Theft &amp; Bribery)</h4>
+<ul>
+<li><strong>تعريف السرقة:</strong> أخذ العاقل البالغ نصاباً محرزاً أو ما قيمته نصاب ملكاً للغير لا شبهة له فيه على وجه الخفية. <strong>حكمها:</strong> حرام بالاتفاق ومن الكبائر، وعقوبتها <strong>القطع</strong> ﴿وَالسَّارِقُ وَالسَّارِقَةُ فَاقْطَعُوا أَيْدِيَهُمَا﴾، ولا شفاعة فيها لحديث المرأة المخزومية: <em>(لو أن فاطمة فعلت ذلك لقطعت يدها)</em>.</li>
+<li><strong>تعريف الرشوة:</strong> ما يُعطى للموظف المختص لإبطال حق أو إحقاق باطل (وتزداد خطورتها كلما احتل المرتشي منصباً قيادياً كبيراً). <strong>حكمها:</strong> محرمة ومن كبائر الذنوب، وهي <strong>سحت</strong> من صفات اليهود ﴿سَمَّاعُونَ لِلْكَذِبِ أَكَّالُونَ لِلسُّحْتِ﴾، وفي الحديث: <em>(لعن رسول الله ﷺ الراشي والمرتشي)</em>، وشاهدها موقف <strong>عبدالله بن رواحة</strong> حين عرض عليه يهود خيبر حُليّ نسائهم ليخفف عنهم الخَرْص فقال: <em>(فأما ما عرضتم من الرشوة فإنها سحت وإنا لا نأكلها)</em>.</li>
+<li><strong>وسائل علاج السرقة والرشوة (4):</strong> (1) <strong>الكسب المشروع</strong> والزهد عما في أيدي الناس، (2) <strong>تأمين حاجات المحتاجين</strong> من المسلمين، (3) <strong>الحرز وصيانة المال</strong> ضد السرقة، (4) <strong>العقوبات والحدود والتعزيرات</strong> عند ثبوت التهمة، وتشمل: <em>(أ) مصادرة كل ما ثبت أنه سرقة أو رشوة وجعلها في الأموال العامة، (ب) إعفاؤهم من وظائفهم، (ت) تطبيق الأحكام الشرعية على الشركاء جميعاً</em>.</li>
+</ul>
+<h4>3. الغش في الوظيفة (Cheating / Fraud)</h4>
+<ul>
+<li><strong>تعريفه:</strong> ما يُخلط من الرديء بالجيد؛ بغرض إظهار الشيء على غير حقيقته لتحقيق منفعة شخصية.</li>
+<li><strong>حكمه:</strong> محرم بكل صوره ومن <strong>كبائر الذنوب</strong>؛ لحديث <em>(من غش فليس مني)</em> — قال <strong>الخطابي</strong>: معناه ليس على سيرتنا ومذهبنا — وحديث <em>(ما من عبد يسترعيه الله رعية يموت يوم يموت وهو غاش لرعيته إلا حرم الله عليه الجنة)</em> (شرحه <strong>النووي</strong> بأنه من الكبائر الموبقة).</li>
+<li><strong>مظاهر الغش في أداء الوظيفة (4):</strong> (1) كتابة التقارير الطبية غير المتفقة مع الواقع، (2) الغش في المخططات الإنشائية أو الصناعية، (3) استخراج شهادات مزورة، (4) الغش في الاختبارات.</li>
+<li><strong>علاج مشكلة الغش (4):</strong> (1) التحذير من الغش، (2) نصح الغاش (كقصة <strong>صُبرة الطعام</strong> المبلولة)، (3) معاقبة الغاش وتعزيره <strong>والتشهير به</strong> من قِبل ولي الأمر (كما قرر ابن تيمية في من أظهر المنكرات)، (4) وضع معايير وضوابط يُحدد وفقاً لها المنتج المبيع.</li>
+</ul>
+<h4>4. الوساطة السيئة والشفاعة الحسنة (Nepotism / Intercession)</h4>
+<ul>
+<li><strong>تعريف الوساطة السيئة:</strong> مساعدة شخص لآخر في الحصول على حق غير مستحق له أو إعفائه من حق يجب القيام به.</li>
+<li><strong>ضابط التفريق عند ابن حجر:</strong> <strong>«الشفاعة الحسنة وضابطها: ما أذن فيه الشرع دون ما لم يأذن فيه»</strong>.</li>
+<li><strong>حكمها:</strong></li>
+<li><strong>الوساطة السيئة محرمة</strong> ﴿وَمَن يَشْفَعْ شَفَاعَةً سَيِّئَةً يَكُن لَّهُ كِفْلٌ مِّنْهَا﴾؛ قال <strong>النووي</strong>: الشفاعة في الحدود حرام، وكذا في تتميم باطل أو إبطال حق، وأفتت <strong>اللجنة الدائمة</strong>: إذا ترتب عليها <strong>حرمان من هو أولى وأحق بالتعيين</strong> فهي محرمة لأنها ظلم، وفي الحديث: <em>(من حالت شفاعته دون حد من حدود الله فقد ضادّ الله)</em>.</li>
+<li><strong>الوساطة (الشفاعة) الحسنة جائزة بل مرغب فيها ويؤجر صاحبها</strong> إذا لم يترتب عليها ضياع حق لأحد أو نقصانه؛ لحديث: <em>(اشفعوا تؤجروا ويقضي الله على لسان نبيه ﷺ ما شاء)</em>.</li>
+<li><strong>علاجها:</strong> (1) التحلي بخلقَي <strong>العدل والأمانة</strong>، (2) تحري المسؤولين الدقة في اختيار من تحتهم، (3) <strong>عقوبة تعزيرية</strong> يقدرها ولي الأمر.</li>
+</ul>
+<h4>5. إفشاء أسرار العمل (Breach of Confidentiality)</h4>
+<ul>
+<li><strong>تعريف السر:</strong> ما يفضي به إنسان إلى آخر طالباً منه كتمه، أو حفّت به قرائن دالة على طلب الكتمان (كحديث: <em>إذا حدث الرجل بالحديث ثم التفت فهي أمانة</em>)، أو كان العرف يقضي بكتمانه.</li>
+<li><strong>حكم إفشائه:</strong> خيانة للأمانة، وخيانة الأمانة من <strong>المحرمات</strong> (وأخطر ما يهدد الدول إفشاء أسرارها الإدارية والحربية، وحفظ أنس بن مالك سر النبي ﷺ عن أمه). وقال <strong>الماوردي</strong>: <strong>«والعفة عن الأموال أيسر من العفة عن إذاعة الأسرار»</strong>، وأوصى العباس ابنه ابن عباس عند عمر بـ 3 خصال: <em>(لا يجربنّ عليك كذبة، ولا تفشينّ له سراً، ولا تغتابنّ عنده أحداً)</em>.</li>
+<li><strong>معيارا تمييز الأسرار (2):</strong>
+  1. <strong>المعيار الشكلي:</strong> يتضح من الاصطلاح في ديباجته أو بدايته كلفظ <strong>(سري)</strong> أو <strong>(داخلي)</strong>.
+  2. <strong>المعيار الموضوعي:</strong> أن يتناول شأناً من الشؤون <strong>السياسية أو الاقتصادية أو العسكرية</strong> ذات الصفة المهمة جداً بحيث يُخشى من إفشائها استفادة الأعداء منها.</li>
+<li><strong>الأنظمة السعودية في حفظ الأسرار:</strong></li>
+<li><strong>نظام الخدمة المدنية (المادة 12 / فقرة هـ):</strong> يحظر على الموظف إفشاء الأسرار التي يطلع عليها بحكم وظيفته <strong>ولو بعد تركه الخدمة</strong>.</li>
+<li><strong>نظام العمل (المادة 80):</strong> يجوز لصاحب العمل فسخ العقد <strong>بدون مكافأة أو إشعار أو تعويض</strong> إذا ثبت أن العامل أفشى الأسرار الصناعية أو التجارية الخاصة بالعمل (بشرط إتاحة الفرصة له لإبداء أسباب معارضته).</li>
+</ul>
+<hr />
+<h3>الأولوية (2): الوحدة الثامنة — أخلاقيات الإدارة (<code>12.2%</code> | 81 ظهوراً 🔥)</h3>
+<ul>
+<li><strong>تعريف الإدارة في الإسلام:</strong> بيئة العمل التي يقوم أفرادها بتنفيذ الجوانب المختلفة للعملية الإدارية على جميع المستويات وفقاً لأحكام الشريعة وقواعدها. <em>(ملاحظة مهمة: <strong>الأخلاق الإدارية أوسع من الأخلاق المهنية</strong>)</em>.</li>
+<li><strong>أهداف الإدارة في الإسلام (3):</strong> (1) تطبيق أحكام الشريعة في العبادات والمعاملات، (2) العناية بعنصر الكفاءة والعدل والإتقان، (3) الاجتهاد بعمارة الأرض ورعاية مصالح العباد؛ وفي الجملة: <strong>رعاية الكليات (الضروريات) الخمس</strong> (الدين، النفس، العقل، النسل، المال) تحقيقاً للغاية وهي عبادة الله.</li>
+<li><strong>ركنا أخلاق الإدارة الإسلامية الأساسيان (2):</strong> (1) <strong>القوة والأمانة</strong> في إثبات الصلاحية، (2) <strong>الكفاءة</strong> لشغل الوظيفة؛ مع منع تولية من طلب الولاية لقوله ﷺ: <em>(إنا لا نولي أمرنا هذا من طلبه)</em> (ابن تيمية).</li>
+<li><strong>الوظائف الأساسية للإدارة أربع (التخطيط، التنظيم، التوجيه، الرقابة):</strong>
+  1. <strong>التخطيط (Planning — أول الوظائف الإدارية، تفكير لما قبل العمل):</strong> ترتيبات عملية يقوم بها فرد أو جماعة لمواجهة متطلبات مستقبلية في ظل المعلومات المتاحة والإمكانيات الراهنة والمتوقعة توكلاً على الله لتحقيق أهداف مشروعة. <strong>أدلته:</strong> ﴿وَأَعِدُّوا لَهُم مَّا اسْتَطَعْتُم مِّن قُوَّةٍ﴾، وحديث سعد بن أبي وقاص <em>(الثلث والثلث كثير، إنك أن تذر ورثتك أغنياء...)</em>، وتخطيط النبي ﷺ <strong>للهجرة</strong>. <strong>أخلاقياته (4):</strong> مشروعية الهدف، الالتزام والوفاء بالوعد في تنفيذ الخطة في وقتها، الحكمة ومراعاة الطاقات ﴿لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا﴾، التوكل على الله وعدم الاعتماد على الأسباب.
+  2. <strong>التنظيم (Organizing — العمود الفقري لنجاح الإدارة):</strong> ترتيب جهود بشرية جماعية لتحقيق هدف مشترك بفاعلية؛ ومن ضمانات نجاحه <strong>أن يجري بناؤه حول الوظائف لا حول الأشخاص</strong>، ومن أساسياته <strong>تقسيم العمل</strong> (تفتيته إلى وحدات يناط كل منها بموظف مختص، ككتّاب الوحي وحامل الخاتم النبوي). <strong>أخلاقياته (5):</strong> تفادي الازدواجية في السلطات والاختصاصات مع تحديد المسؤوليات، إشاعة روح التعاون والتناصح، الحكمة والفطنة ومراعاة الفروق الفردية عند توزيع العمل، الإصلاح بين المتخاصمين، التيسير في العملية الإدارية.
+  3. <strong>التوجيه (Directing):</strong> إرشاد الموظف إلى أفضل السبل لأداء عمله وتنفيذ القرارات. <strong>أخلاقياته (5):</strong> اللين والرحمة ﴿فَبِمَا رَحْمَةٍ مِّنَ اللَّهِ لِنتَ لَهُمْ﴾، الشورى قبل إصدار الأوامر، <strong>التثبت والتحقق</strong> من المعلومة الصادقة قبل اتخاذ القرار ﴿فَتَبَيَّنُوا﴾، التحلي بالصبر بعد التوجيه، السمع والطاعة من المرؤوس لرئيسه <em>(اسمعوا وأطيعوا وإن استُعمل حبشي)</em>.
+  4. <strong>الرقابة (Controlling):</strong> وظيفة إدارية فردية وجماعية تهدف إلى متابعة النشاط الإداري وفحصه داخل المنظمة بهدف التقويم أو التغيير عند الحاجة للتأكد من سلامة العملية الإدارية. <strong>أجهزتها في الإدارة الإسلامية (4):</strong> <em>(ديوان المظالم، ديوان المراقبة العامة، وزارة المالية، الرقابة الشعبية)</em>. <strong>أخلاقياتها (4):</strong> استشعار <strong>المراقبة الربانية</strong> <em>(وهي أشدها تأثيراً على سلوك المؤمن)</em>، الالتزام بتوجيهات الرقابة الإدارية والإشرافية، تقديم النصيحة <em>(الدين النصيحة)</em>، التواضع وخفض الجناح.</li>
+</ul>
+<hr />
+<h3>الأولوية (3): الوحدة الثالثة — شروط المهنة (<code>11.0%</code> | 73 ظهوراً 🔥)</h3>
+<p>للمهنة في الإسلام <strong>خمسة شروط</strong>:
+1. <strong>الشرط الأول: كون العمل مشروعاً:</strong> فالطيب الحلال أساس طلب الرزق، فيحرم الربا والغش والتطفيف. وقاعدة <strong>ابن تيمية</strong>: <strong>«الأصل في العبادات التوقيف (فلا يشرع إلا ما شرعه الله)، والعادات (المعاملات) الأصل فيها العفو (فلا يحظر إلا ما حرمه)»</strong>. ونصت <strong>المادة (63) من نظام العمل</strong> على منع دخول أي مادة محرمة شرعاً لأماكن العمل، وإذا قام نشاط الشركة على محرم فالعقوبة <strong>مركبة (شرعية ونظامية)</strong>.
+2. <strong>الشرط الثاني: كون العمل نافعاً (غير ضار):</strong> لحديث <em>(على كل مسلم صدقة... يعمل بيده فينفع نفسه ويتصدق)</em> وحديث <em>(لا ضرر ولا ضرار)</em>. والضرر المحرم يشمل <strong>3 أنواع</strong>:
+   - <strong>ضرر معنوي:</strong> الإضرار بعقيدة المسلم وفكره (أفلام/كتب تشكك في العقيدة أو تنشر الإلحاد أو النصرانية).
+   - <strong>ضرر أخلاقي:</strong> إفساد أخلاق المجتمع (شركات الإعلام الفاضحة، إشاعة العري، المواقع الإباحية).
+   - <strong>ضرر حسي:</strong> الإضرار بالجسد والصحة (شركات التدخين، الخمور، المخدرات، الأدوية المقلدة والمغشوشة، الأغذية المطعمة بالكيماويات الضارة).
+3. <strong>الشرط الثالث: إبرام العقد والوفاء به:</strong> عقد العمل من أنواع <strong>عقود الإجارة</strong>، وتعريفه: <strong>اتفاق بين طرفين على أن يقوم أحدهما بعمل محدد مقابل أجر معلوم</strong> على وجه التراضي وانتفاء الغرر، ولم يفرض الإسلام صيغة معينة بل اشترط عدم مخالفة الشريعة <em>(من اشترط شرطاً ليس في كتاب الله فهو باطل وإن كان مائة شرط)</em>، ويُشرع توثيقه كتابةً. <strong>مشتملات العقد الأربعة لدفع الغرر:</strong> (1) بيان نوع العمل وحجمه، (2) بيان المدة المشروطة، (3) ألا يشكل خطراً على حياة العامل أو صحته، (4) تحديد أجرة العمل وإيفاؤها بلا مماطلة <em>(ثلاثة أنا خصمهم يوم القيامة... ورجل استأجر أجيراً فاستوفى منه ولم يعطه أجره)</em>.
+   - <strong>مواد نظام العمل المتعلقة بالعقد:</strong> <strong>المادة (60):</strong> لا يجوز تكليف العامل بعمل يختلف اختلافاً جوهرياً عن المتفق عليه بغير موافقته الكتابية إلا للضرورة العارضة ولمدة <strong>لا تتجاوز 30 يوماً في السنة</strong>. <strong>المادة (80):</strong> حالات فسخ صاحب العمل للعقد دون مكافأة (إذا لم يؤد التزاماته الجوهرية أو خالف تعليمات السلامة عمداً رغم إنذاره كتابة). <strong>المادة (81):</strong> يحق للعامل ترك العمل دون إشعار مع كامل حقوقه إذا وُجد في مقر العمل خطر جسيم علم به صاحب العمل ولم يزله.
+4. <strong>الشرط الرابع: ألا يؤدي العمل إلى أمر محرم:</strong> لأن <strong>الوسائل لها حكم المقاصد</strong> (فيحرم بيع العنب لمن يجعله خمراً، وبيع السلاح لمن يحارب المسلمين)، ويحرم ما يخل بـ <strong>الضروريات الخمس</strong> (الدين، النفس، العقل، المال، النسل)، وتحرم <strong>الخلوة غير الشرعية</strong> والتبرج والسفور والخضوع بالقول، والحجاب <strong>فريضة وعبادة</strong> وليس تقليداً، مع مشروعية عمل المرأة المسلمة فيما يلائم طبيعتها كمداواة الجرحى (حديث <strong>أم عطية الأنصارية</strong> في سبع غزوات).
+5. <strong>الشرط الخامس: احترام العامل ومعاملته معاملة لائقة:</strong> لحديث <em>(لا فضل لعربي على عجمي... إلا بالتقوى)</em> وخدمة أنس للنبي ﷺ <strong>عشر سنين</strong>. وفي نظام العمل: <strong>المادة (61):</strong> معاملة العمال بالاحترام اللائق؛ <strong>المادة (161):</strong> منع تشغيل <strong>الأحداث</strong> في الأعمال الخطرة؛ <strong>المادة (103):</strong> إعطاء فترة للصلاة والطعام والراحة؛ <strong>المادة (112):</strong> إجازة بأجر كامل في الأعياد؛ <strong>المادة (81):</strong> حق العامل في ترك العمل دون إشعار إذا وقع عليه اعتداء أو معاملة بقسوة أو إهانة.</p>
+<hr />
+<h3>الأولوية (4): الوحدة الخامسة — خلق الأمانة والعفاف والعدل (<code>9.1%</code> | 60 ظهوراً 🔥)</h3>
+<h4>1. الأمانة (Trustworthiness)</h4>
+<ul>
+<li><strong>لغةً (ابن فارس):</strong> أصلان متقاربان: <strong>سكون القلب</strong> (ضد الخيانة)، و<strong>التصديق</strong>. <strong>اصطلاحاً:</strong> ضد الخيانة، وتطلق على <strong>كل ما عُهد به إلى الإنسان من التكاليف الشرعية وغيرها</strong>. (وقال ابن كثير: الخيانة تعم الذنوب الصغار والكبار اللازمة والمتعدية).</li>
+<li><strong>أوجه الأمانة في القرآن عند ابن الجوزي (3):</strong> (1) <strong>الفرائض</strong> ﴿لَا تَخُونُوا اللَّهَ وَالرَّسُولَ﴾، (2) <strong>الوديعة</strong> ﴿أَن تُؤَدُّوا الْأَمَانَاتِ إِلَىٰ أَهْلِهَا﴾، (3) <strong>العفة</strong> ﴿إِنَّ خَيْرَ مَنِ اسْتَأْجَرْتَ الْقَوِيُّ الْأَمِينُ﴾.</li>
+<li><strong>منزلتها:</strong> صفة للمؤمنين، أمر بها النبي ﷺ <em>(أدِّ الأمانة إلى من ائتمنك ولا تخن من خانك)</em>، وعدّها <strong>هرقل</strong> من صفات الأنبياء، ونُفي كمال الإيمان عمن ضيعها <em>(لا إيمان لمن لا أمانة له)</em>، و<strong>(الخازن المسلم الأمين... أحد المتصدقين)</strong>.</li>
+<li><strong>تتضمن الأمانة في المهنة 3 أمور:</strong> (1) <strong>حقيقة المهنة</strong> (حفظ الخصوصية وعدم إفشاء السر)، (2) <strong>التصرف في المهنة</strong> (تقديم مصلحة المهنة على المصلحة الشخصية وحفظ المال العام)، (3) <strong>وسيلة المهنة</strong> (مشروعيتها لأن <strong>الغاية لا تبرر الوسيلة</strong> وللوسائل حكم المقاصد).</li>
+<li><strong>مظاهر الالتزام بالأمانة (4):</strong> (1) الالتزام بأوقات الدوام وحسن استثمارها (<strong>المادة 11/ج خدمة مدنية</strong>)، (2) التقيد بتعليمات صاحب العمل المشروعة، (3) عدم إفشاء الأسرار المهنية، (4) الوفاء بشروط عقد العمل وحفظ العهدة وإعادة المواد غير المستهلكة (<strong>المادة 65 نظام العمل</strong> — ولا يحق للعامل تملك الوفر بحجة مهارته!).</li>
+</ul>
+<h4>2. العفاف (Chastity / Integrity)</h4>
+<ul>
+<li><strong>لغةً (ابن فارس):</strong> أصلان: <strong>الكف عن القبيح</strong>، و<strong>قلة الشيء</strong>. <strong>اصطلاحاً:</strong> <strong>الكف عن الحرام والسؤال من الناس</strong>.</li>
+<li><strong>تقسيم الماوردي للعفة:</strong> نوعان: (1) <strong>العفة عن المحارم</strong> <em>(ضبط الفرج عن الحرام + كف اللسان عن الأعراض)</em>، (2) <strong>العفة عن المآثم</strong> <em>(الكف عن المجاهرة بالظلم + زجر النفس عن الإسرار بخيانة)</em>.</li>
+<li><strong>منزلته وأثره:</strong> في الحديث <em>(أهل الجنة ثلاثة: ذو سلطان مقسط... وعفيف متعفف ذو عيال)</em> ودعاؤه ﷺ <em>(اللهم إني أسألك الهدى والتقى والعفاف والغنى)</em>. وفي الوظيفة يحرم أخذ الهدايا والإكراميات لحديث <strong>(هدايا العمال غلول)</strong> (قال <strong>ابن الأثير</strong>: الغلول الخيانة خفية، سُميت لأن الأيدي فيها مغلولة بالحديدة إلى العنق) وقصة محاسبة النبي ﷺ لـ <strong>ابن اللتبية</strong> <em>(فهلا جلس في بيت أبيه أو بيت أمه فينظر أيهدى إليه أم لا؟)</em>.</li>
+<li><strong>وسائل إلزام الموظفين بالتعفف (4):</strong> (1) بث التوعية الشرعية، (2) سن الأنظمة واللوائح الضابطة لانسياب الأموال والعقوبات الرادعة، (3) التقارير الدورية عن المنصرفات المالية، (4) الرقابة على أداء العمل والزيارات الميدانية. وأكدته <strong>المادة (11) خدمة مدنية</strong> (الترفع عما يخل بشرف الوظيفة داخل العمل أو خارجه) و<strong>المادة (80/3) نظام العمل</strong>.</li>
+</ul>
+<h4>3. العدل (Justice)</h4>
+<ul>
+<li><strong>لغةً:</strong> <strong>التسوية</strong>. <strong>اصطلاحاً:</strong> <strong>وضع كل شيء في موضعه اللائق به من غير زيادة ولا نقصان</strong>.</li>
+<li><strong>منزلته:</strong> عدل مطلق في الإسلام لا يتأثر بدين أو قرابة أو مصلحة، وأهله <em>(على منابر من نور)</em>، وربط <strong>ابن تيمية</strong> بين <strong>الصدق</strong> (في الأخبار) و<strong>العدل</strong> (في الإنشاء من الأقوال والأعمال) فهما قرينان ﴿وَتَمَّتْ كَلِمَتُ رَبِّكَ صِدْقًا وَعَدْلًا﴾.</li>
+<li><strong>جوانب العدل في الوظيفة (4):</strong> (1) عدل الرئيس مع مرؤوسيه (في التقويم والتوظيف وتفويض السلطة والحوافز)، (2) عدل الموظفين مع رئيسهم (عدم المبالغة في سلبياته أو غيبته والإنصاف)، (3) العدل بين الموظفين بعضهم مع بعض (حسن الظن وعدم الانحياز)، (4) عدل الموظف مع المستفيدين (عدم تقديم الأقارب والأصدقاء في العطاء أو الترتيب).</li>
+<li><strong>في نظام العمل السعودي:</strong> <strong>المادة (78):</strong> حق المفصول بغير سبب مشروع في طلب إعادته أمام هيئات تسوية الخلافات؛ <strong>المادة (81):</strong> حق العامل في ترك العمل إذا أدخل صاحب العمل عليه الغش وقت التعاقد؛ <strong>المادة (80):</strong> حق صاحب العمل في فسخ العقد بدون مكافأة إذا لجأ العامل إلى <strong>التزوير</strong> للحصول على العمل؛ وإنشاء <strong>محكمة عمالية</strong> في كل منطقة.</li>
+</ul>
+<hr />
+<h3>الأولوية (5): الوحدة الأولى — مفهوم الأخلاق ومكانتها (<code>8.6%</code> | 57 ظهوراً — الأعلى في 1446-1447هـ 🔥)</h3>
+<ul>
+<li><strong>الأخلاق لغةً:</strong> جمع خُلُق وهو <strong>السجية والطبع</strong>.</li>
+<li><strong>التفريق الدقيق:</strong></li>
+<li><strong>الخَلْق (بفتح الخاء):</strong> الهيئات والأشكال والصور المدركة <strong>بالبصر</strong>.</li>
+<li><strong>الخُلُق (بضم الخاء):</strong> القوى والسجايا المدركة <strong>بالبصيرة</strong>.</li>
+<li><strong>عند القرطبي:</strong> <strong>الخُلُق</strong> = ما يأخذ الإنسان به نفسه من الأدب فهو <strong>الطبع المتكلف</strong>، وأما <strong>الخِيم (بالكسر)</strong> = ما طُبع عليه من الأدب فهو <strong>الطبع الغريزي</strong> (لا واحد له من لفظه).</li>
+<li><strong>الأخلاق اصطلاحاً (الإمام الغزالي):</strong> <strong>«عبارة عن هيئة في النفس راسخة، عنها تصدر الأفعال بسهولة ويسر من غير حاجة إلى فكر وروية»</strong> (وتنقسم إلى حسنة وقبيحة).</li>
+<li><strong>أهمية الأخلاق ومكانتها:</strong> الأخلاقية خصيصة عامة للإسلام <em>(إنما بعثت لأتمم صالح الأخلاق)</em>، وقال <strong>ابن القيم</strong>: <em>(الدين كله هو الخلق، فمن زاد عليك في الخلق فقد زاد عليك في الدين)</em>. <strong>أدلة فضل الخلق الحسن (8):</strong> (1) أعظم صفات الإيمان <em>(أكمل المؤمنين إيماناً أحسنهم خلقاً)</em>، (2) أحب الناس وأقربهم مجلساً من النبي ﷺ، (3) يجعل المسلم من خيار الناس مطلقاً <em>(إن من خياركم أحسنكم أخلاقاً)</em>، (4) أثقل شيء في ميزان المؤمن يوم القيامة، (5) يدرك به درجة <strong>الصائم القائم</strong>، (6) خير من الدنيا وما فيها <em>(أربع إذا كن فيك فلا عليك ما فاتك من الدنيا: حفظ أمانة، وصدق حديث، وحسن خليقة، وعفة في طعمة)</em>، (7) يحصل به جوامع الخيرات <em>(البر حسن الخلق)</em>، (8) وصية النبي ﷺ <em>(وخالق الناس بخلق حسن)</em>.</li>
+<li><strong>جوانب الصلة بين الأخلاق وأصول الإسلام الثلاثة:</strong>
+  1. <strong>ارتباط الأخلاق بالعقيدة:</strong> التوحيد غاية <strong>العدل</strong> (وضع العبادة في موضعها الحق)، والإيمان يزيد وينقص بالأخلاق، ومن أدلته: آية البر (البقرة 177)، وآيات عباد الرحمن (الفرقان)، وأحاديث: <em>(فليقل خيراً أو ليصمت)</em>، <em>(لا إيمان لمن لا أمانة له)</em>، <em>(الإيمان بضع وستون شعبة... والحياء شعبة من الإيمان)</em>، <em>(لا يزني الزاني حين يزني وهو مؤمن...)</em>، <em>(والله لا يؤمن... الذي لا يأمن جاره بوائقه)</em>.
+  2. <strong>ارتباط الأخلاق بالعبادات الكبرى:</strong><ul>
+<li><strong>الصلاة:</strong> تكوين <strong>الوازع الذاتي</strong> وتطهير النفس من الأخلاق الذميمة ﴿إِنَّ الصَّلَاةَ تَنْهَىٰ عَنِ الْفَحْشَاءِ وَالْمُنكَرِ﴾ وعون على كدّ الحياة.</li>
+<li><strong>الزكاة:</strong> تطهير وتزكية <strong>تنتزع الحقد والشح</strong> وتزرع الإيثار والتكافل ﴿خُذْ مِنْ أَمْوَالِهِمْ صَدَقَةً تُطَهِّرُهُمْ وَتُزَكِّيهِم بِهَا﴾.</li>
+<li><strong>الصيام:</strong> تدريب على <strong>الكف عن الشهوات وبلوغ التقوى</strong> (جماع الأخلاق) <em>(من لم يدع قول الزور والعمل به...)</em>.</li>
+<li><strong>الحج:</strong> تدريب على <strong>الترفع عن زخارف الحياة وترفها</strong> فيتخلق بالإيثار والتواضع والسلام ﴿فَلَا رَفَثَ وَلَا فُسُوقَ وَلَا جِدَالَ فِي الْحَجِّ﴾.
+  3. <strong>ارتباط الأخلاق بالنظم الإسلامية:</strong></li>
+<li><strong>السياسة والحكم:</strong> ﴿الَّذِينَ إِن مَّكَّنَّاهُمْ فِي الْأَرْضِ... وَأَمَرُوا بِالْمَعْرُوفِ﴾، وأداء الأمانات والحكم بالعدل، وعدم محاباة الشريف في الحدود (المرأة المخزومية).</li>
+<li><strong>الاقتصاد والتجارة:</strong> تحريم الربا والميسر والاحتكار <em>(لا يحتكر إلا خاطئ)</em>، والاعتدال في الاستهلاك بلا سرف ولا تبذير.</li>
+<li><strong>الأسرة والتربية:</strong> بر الوالدين، المودة والرحمة والمعاشرة بالمعروف، وتحمل المسؤولية <em>(كلكم راع وكلكم مسؤول عن رعيته)</em>.</li>
+</ul>
+</li>
+<li><strong>آثار الأخلاق الحسنة على الفرد والمجتمع (4 — احذر خلطها بأهمية الأخلاق!):</strong> (1) كسب المرء رضا الله، (2) نشر المودة في المجتمع، (3) إنجاز الأعمال وزيادة الإنتاج، (4) المساعدة في مكافحة الجرائم والانحرافات بأنواعها المختلفة.</li>
+</ul>
+<hr />
+<h3>الأولوية (6): الوحدة السادسة — خلق حسن التعامل والتعاون والمبادرة (<code>8.3%</code> | 55 ظهوراً)</h3>
+<ul>
+<li><strong>حسن التعامل (Good Dealing):</strong> <strong>الموقف الحسن الثابت الصادق الذي يتخذه المؤمن أثناء تعامله مع الآخرين في سائر المعاملات على ما يكفل الرفق بالمتعاملين</strong>. الهدف منه رضا الله؛ وفي الحديث <em>(ولكن ليسعهم منكم بسط الوجه وحسن الخلق)</em> وحديث <em>(إن الرفق لا يكون في شيء إلا زانه)</em>.</li>
+<li><strong>صوره (3):</strong> (1) الاهتمام بأمور الآخرين وتقديم الخدمة لهم (كقصة <strong>سقي موسى للمرأتين</strong>)، (2) عدم إحراجهم أو إهانتهم، (3) <strong>والذي يجمع أنواع حسن المعاملة:</strong> <strong>أن يعامل الإنسان الآخرين بما يحب أن يعاملوه به</strong>.</li>
+<li><strong>دوائره الأربع في العمل:</strong> مع <strong>الرؤساء</strong> (تنفيذ توجيهاتهم بدقة وأمانة — <strong>المادة 11/ج خدمة مدنية</strong>)، ومع <strong>الزملاء</strong> (شركاء ونصحاء والتغاضي عن الأخطاء غير المقصودة)، ومع <strong>المرؤوسين</strong> (الرئيس قدوة في اللياقة والاحترام)، ومع <strong>المراجعين</strong> (<strong>هم معيار نجاح المؤسسة</strong>، فيتقن الموظف <strong>فن الاحتواء</strong>، وخدمتهم في الإسلام <strong>عبادة</strong>).</li>
+<li><strong>التعاون (Cooperation):</strong> <strong>لغةً:</strong> العون هو <strong>الظهير</strong>، ورجل معوان كثير المعونة. <strong>اصطلاحاً:</strong> الإتيان بكل خصلة من خصال الخير المأمور بفعلها والامتناع عن كل خصلة من خصال الشر المأمور بتركها قولاً وفعلاً. ورد في القرآن <strong>(11) إحدى عشرة مرة</strong>؛ قال <strong>الماوردي</strong>: في التقوى رضا الله وفي البر رضا الناس، وقال <strong>ابن تيمية</strong>: التعاون لجلب المنافع والتناصر لدفع المضار، وأنكر الإسلام الأنانية <em>(المؤمن للمؤمن كالبنيان)</em>، <em>(يد الله مع الجماعة)</em>.</li>
+<li><strong>فوائد التعاون في البيئة المهنية (3):</strong> (1) تحقيق السعادة بين المسلمين وتضييق مجالات الاختلاف، (2) خفض المنافسة والصراع غير المنتج، (3) تبادل المعلومات.</li>
+<li><strong>المبادرة (Initiative):</strong> <strong>لغةً:</strong> (ب د ر) أصلان: <strong>كمال الشيء وامتلاؤه</strong>، و<strong>الإسراع إلى الشيء</strong>. <strong>اصطلاحاً:</strong> <strong>اقتراح الأفكار المقبولة والمبادرة بعملها قبل الآخرين</strong> (ممن يملك القدرة على اتخاذ القرار المناسب في الوقت المناسب وتنفيذه بثقة دون انتظار تكليف). <strong>أدلتها:</strong> <em>(من سن في الإسلام سنة حسنة)</em>، حديث <em>(كل سلامى من الناس عليه صدقة)</em>، حديث <em>(الفسيلة)</em>، ومبادرة النبي ﷺ في <strong>وضع الحجر الأسود</strong> بالرداء وإهدار <strong>دماء وربا الجاهلية</strong>.</li>
+<li><strong>صور المبادرة عند الموظف (3):</strong> (1) التعامل الراقي وبناء علاقات إنسانية جيدة، (2) البحث عن الحلول المبتكرة واستثمار الفرص وسرعة الإنجاز مع الإتقان، (3) المشاركة في صنع القرار (وفي <strong>التجربة اليابانية</strong> يشارك <strong>60% إلى 80%</strong> من الأفراد المتأثرين بالقرار في اتخاذه فيناصرونه بالكامل).</li>
+</ul>
+<hr />
+<h3>الأولوية (7): الوحدة السابعة — الكفاءة والإتقان (<code>8.0%</code> | 53 ظهوراً)</h3>
+<ul>
+<li><strong>الكفاءة (Competence):</strong> <strong>لغةً:</strong> <strong>التساوي والمماثلة</strong> ﴿وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ﴾. <strong>اصطلاحاً:</strong> مجموعة من المعارف والمهارات والخبرة والسلوكيات تمارس في إطار محدد وتتم ملاحظتها من خلال العمل الميداني مما يعطي لها صفة القبول الإيجابية داخل منظومة العمل (ويرجع للإدارة المشرفة تحديدها وتقويمها وتطويرها).</li>
+<li><strong>عناصرها الأساسية (3):</strong> (1) المهارات والمعارف والخبرات، (2) النشاط العملي الميداني، (3) التكامل في الشخصية.</li>
+<li><strong>شواهدها الشرعية:</strong> طلب موسى لمعينه (الفصاحة وسعة الصدر والثقة)، القراء الأربعة، استعمال <strong>خالد بن الوليد</strong> للحرب و<strong>معاذ بن جبل</strong> للدعوة باليمن، وعدم تولية <strong>أبي ذر</strong> رغم صدقه لضعفه؛ لأن معيار الولاية والإجارة جمع <strong>(القوة والأمانة)</strong>، ونصّ <strong>الذهبي</strong> في تخصصات الأئمة (أقرأهم أبي، أقضاهم علي، أفرضهم زيد، أمينهم أبو عبيدة...).</li>
+<li><strong>بلوغها والأنظمة:</strong> باكتشاف القدرات وبرامج التدريب المهنية، والمعرفة المتخصصة، والمرونة في التواصل. وفي <strong>نظام الخدمة المدنية:</strong> <strong>المادة (1):</strong> <em>(الجدارة هي الأساس في اختيار الموظفين لشغل الوظيفة العامة)</em>، <strong>المادة (36):</strong> التقارير الدورية، <strong>المادة (30/ز):</strong> الفصل لأسباب تأديبية.</li>
+<li><strong>الإتقان (Mastery / Perfection):</strong> <strong>لغةً:</strong> <strong>الإحكام</strong>. <strong>اصطلاحاً:</strong> <strong>الأداء المتكامل من إنسان محترف في أي مجال عملي</strong>. دليله: <em>(إن الله يحب إذا عمل أحدكم عملاً أن يتقنه)</em> وحديث <em>(إن الله كتب الإحسان على كل شيء...)</em>.</li>
+<li><strong>أسباب ضعف الإتقان الأربعة وعلاجها:</strong><ol>
+<li><strong>ضعف تعظيم الله ومراقبته</strong> ← يعالج بتقوية المراقبة الذاتية.</li>
+<li><strong>إهمال المرجعية في العمل أو المهنة</strong> ← يعالج بالرجوع إلى المشرف المباشر وقوة الارتباط به.</li>
+<li><strong>عدم النظر إلى قيمة العمل وأهميته</strong> ← يعالج بتعظيم قيمة العمل كسبب رئيس للنجاح بعد توفيق الله.</li>
+<li><strong>الجهل بمتطلبات العمل ومستلزماته</strong> ← يعالج بفهم أصول المهنة والاستمرار في تنمية القدرات.</li>
+</ol>
+</li>
+</ul>
+<hr />
+<h3>الأولوية (8): الوحدة الرابعة — خلق الإخلاص والصدق (<code>7.7%</code> | 51 ظهوراً)</h3>
+<ul>
+<li><strong>تعريف أخلاقيات المهنة (Professional Ethics):</strong> السجايا الحميدة والسلوكيات الفاضلة التي يتعين أن يتحلى الموظفون بها عند أدائهم واجبهم الوظيفي.</li>
+<li><strong>عناصر دراسة أخلاقيات المهنة الأربعة وحاجة كل عنصر:</strong>
+  1. <strong>العامل:</strong> يحتاج إلى <strong>الرحمة والإحسان والرعاية</strong> (بسبب نظام المكننة/الآلة والآليات الخطرة والاغتراب).
+  2. <strong>صاحب العمل:</strong> يحتاج إلى العامل <strong>حسن الخلق الصادق الأمين المبادر</strong> لملاحقة التطور السريع.
+  3. <strong>المستفيد:</strong> يحتاج إلى <strong>الإتقان والنصح واللياقة</strong> لتعدد المنتجات وتشابهها وتعقد الإجراءات.
+  4. <strong>المجتمع:</strong> يحتاج إلى <strong>التعاون والعلم وحسن السمعة</strong> لارتباط نسبة الصادرات بحسن السمعة الإنتاجية.</li>
+<li><em>(أثبتت دراسة علمية وجود علاقة طردية دالة بين الأخلاقيات المهنية والقدرات الإبداعية: كالإنجاز والاستقلال والصدق والاعتراف)</em>.</li>
+<li><strong>تعداد الأخلاقيات المهنية الثماني في المقرر:</strong> (الإخلاص، الصدق، الأمانة، العفاف، العدل، حسن التعامل، التعاون، المبادرة).</li>
+<li><strong>الإخلاص (Sincerity):</strong> <strong>لغةً:</strong> الصفاء والنقاء والسلامة من الشوائب والبعد عن الرياء. <strong>اصطلاحاً:</strong> <strong>إفراد الله سبحانه بالقصد في الطاعة</strong>.</li>
+<li><strong>أقوال العلماء:</strong> <strong>أبو العالية:</strong> <em>(أسس الدين على الإخلاص لله وحده)</em>؛ <strong>الفضيل بن عياض</strong> في ﴿أَحْسَنُ عَمَلًا﴾: <strong>(أخلصه وأصوبه؛ الخالص ما كان لله، والصواب ما كان على السنة)</strong>؛ <strong>ابن القيم:</strong> <em>(النية رأس الأمر وعموده... وروح العمل وقائده وسائقه)</em>؛ <strong>المناوي:</strong> <em>(الظاهر عنوان الباطن ومن طابت سريرته طابت علانيته)</em>؛ <strong>ابن تيمية:</strong> النية الصالحة تجعل المباحات والعادات في صالح الأعمال فتتحول العادات إلى عبادات.</li>
+<li><strong>الصدق (Honesty):</strong> <strong>لغةً:</strong> (ص د ق) أصل يدل على <strong>قوة الشيء قولاً وغيره</strong> وهو ضد الكذب. <strong>اصطلاحاً:</strong> <strong>القول بما يطابق الواقع من غير زيادة ولا نقصان</strong> (ويكون أيضاً بالفعل أو الإشارة أو السكون). ورد في القرآن في نحو <strong>(150) موضعاً</strong>، وقال <strong>الراغب الأصفهاني</strong>: <em>(الصدق أحد أركان بقاء العالم وأصل المحمودات وركن النبوات ونتيجة التقوى)</em>.</li>
+<li><strong>أنواعه الخمسة:</strong> (1) الصدق في الوعد، (2) الصدق في القول <em>(أصل الخلق)</em>، (3) الصدق في نقل الأفكار والآراء العلمية، (4) الصدق في أداء الشهادة واجتناب قول الزور (قرين الشرك)، (5) الصدق في المعاملة <em>(البيعان بالخيار... فإن صدقا وبيّنا بورك لهما)</em>.</li>
+<li><strong>بلوغه:</strong> قابل للاكتساب بالتدريب والمجاهدة <em>(ويتحرى الصدق)</em>؛ وميّز <strong>ابن القيم</strong> بين: صدق الأقوال <em>(كاستواء السنبلة على ساقها)</em>، وصدق الأعمال <em>(كاستواء الرأس على الجسد)</em>، وصدق الأحوال <em>(استواء أعمال القلب والجوارح على الإخلاص وبذل الطاقة)</em>.</li>
+</ul>
+<hr />
+<h3>الأولوية (9 – 12): ملخص مركز وسريع للوحدات المتوسطة والمنخفضة التكرار</h3>
+<h4>الأولوية (9): الوحدة الثانية — مفهوم المهنة وأهميتها (<code>7.1%</code> | 47 ظهوراً)</h4>
+<ul>
+<li><strong>المهنة لغةً:</strong> <strong>الحذق بالخدمة والعمل ونحوه</strong>. <strong>اصطلاحاً:</strong> <strong>نشاط يتخذه الشخص وسيلة للاكتساب بالطرق المشروعة</strong> (مجموعة أعمال تتطلب مهارات معينة عبر ممارسات تدريبية).</li>
+<li><strong>مكانتها في بناء المجتمع (3):</strong> (1) عمارة الأرض وإصلاحها (واجب الاستخلاف — وقال <strong>ابن خلدون</strong>: لا بد من الأعمال الإنسانية في كل مكسوب ومتمول)، (2) تحقيق عزة الأمة وإقامة الدين (القوة الاقتصادية)، (3) دفع مفاسد البطالة والفراغ؛ مع الإشارة لتقدم <strong>اليابان</strong> و<strong>كوريا الجنوبية</strong> (القوة الاقتصادية العاشرة عالمياً خلال أقل من 50 عاماً بالتعليم وتأهيل العمالة).</li>
+<li><strong>دعوة الإسلام للعمل والتكسب (4):</strong> (1) كثرة النصوص ﴿فَامْشُوا فِي مَنَاكِبِهَا﴾، (2) عمل الأنبياء: كلهم رعوا الغنم (ورعاها النبي ﷺ على قراريط لأهل مكة)، و<strong>داود</strong> يصنع الدروع والخوص ويأكل من عمل يده لا عن حاجة بل طلباً للأفضل (ابن حجر)، و<strong>آدم</strong> حراثاً، و<strong>نوح</strong> نجاراً (القرطبي)، (3) <strong>قرن العمل بالجهاد في سبيل الله</strong> في آية المزمل، (4) تشجيع النبي ﷺ لإحياء الموات <em>(من أعمر أرضاً ليست لأحد فهو أحق)</em>، والزراعة <em>(الفسيلة)</em>، والتجارة <em>(التاجر الصدوق الأمين مع النبيين...)</em>، وتكريمه أصحاب المهن (لبس البُردة المنسوجة وهي الشملة، وأجاب دعوة الخياط)، ونهيه عن المسألة <em>(لأن يحتطب أحدكم...)</em>.</li>
+<li><strong>البطالة:</strong> العاطلون عن العمل ممن بلغوا سن العمل والإنتاج. <strong>وسائل علاجها (6):</strong> (1) تأهيل الشباب لسوق العمل والمواءمة مع مخرجات الجامعات، (2) الاستخدام الأمثل للموارد المتاحة، (3) القروض الحسنة، (4) توزيع الثروات والدخول بعدل، (5) منع الاحتكار <em>(لا يحتكر إلا خاطئ)</em>، (6) نشر المفهوم الشرعي الصحيح حيال المهن.</li>
+</ul>
+<h4>الأولوية (10): الوحدة التاسعة — أخلاقيات المهنة في الحضارة الإسلامية (<code>6.2%</code> | 41 ظهوراً)</h4>
+<ul>
+<li><strong>1) التعليم:</strong> الكتب الثلاثة: <em>(جامع بيان العلم وفضله)</em> لابن عبد البر (ت 328هـ)، <em>(الجامع لأخلاق الراوي وآداب السامع)</em> للخطيب البغدادي (ت 463هـ)، و<em>(تذكرة السامع والمتكلم في أدب العالم والمتعلم)</em> لـ <strong>ابن جماعة</strong> (ت 733هـ) الذي وضع للمعلم <strong>12 أدباً في نفسه</strong> (تقوى الله، القدوة، صيانة العلم، تنزيهه عن المكاسب الدنيوية، مكارم الأخلاق...) و<strong>6 آداب في درسه</strong> (الجلوس بارزاً، صون المجلس عن اللغط <em>"فإن الغلط تحت اللغط"</em>، اعتدال الصوت، عدم ذكر شبهة دينية وتأخير جوابها لدرس آخر، الإنصاف، التودد للغريب).</li>
+<li><strong>2) الطب:</strong> يرتبط بمقصد <strong>حفظ النفس</strong>؛ وقال <strong>الكندي</strong>: <em>(وليتق الله المتطبب ولا يخاطر فليس عن الأنفس عوض)</em>. <strong>الكتب المتضمنة</strong> لأدب الطب: <em>(عيون الأنباء في طبقات الأطباء)</em> لابن أبي أصيبعة (ت 668هـ)، و<em>(المدخل)</em> لابن الحاج (ت 737هـ). <strong>الكتب المؤلفة خاصة</strong> فيه: <em>(أدب الطبيب)</em> للرهاوي (ت 319هـ)، و<em>(رسالة في بيان الحاجة إلى الطب وآداب الأطباء ووصاياهم)</em> للشيرازي (ت 710هـ). وذكر <strong>علي بن رضوان</strong> (ت 453هـ) للطبيب <strong>7 خصال</strong> (تمام الخلق والذكاء، حسن الملبس، كتمان أسرار المرضى، تقديم إبراء المرضى وعلاج الفقراء على الأجرة، الحرص على التعليم، سلامة القلب، الأمانة على الأرواح).</li>
+<li><strong>3) الحسبة</strong> <em>(أكثر أخلاقيات المهنة في الحضارة الإسلامية نجدها في كتب الحسبة!)</em>: <strong>لغةً:</strong> الأجر (والاسم الاحتساب). <strong>اصطلاحاً:</strong> سلطة تخول صاحبها حق مباشرة الأمر بالمعروف إذا ظهر تركه والنهي عن المنكر إذا ظهر فعله بتفويض من الشارع أو تولية من الإمام. <strong>كتبها (4):</strong> <em>(الأمر بالمعروف والنهي عن المنكر)</em> للخلال (311هـ)، <em>(رسالة القضاء والحسبة)</em> لابن عبدون الإشبيلي (541هـ)، <em>(نهاية الرتبة في طلب الحسبة)</em> للشيرازي (589هـ)، و<em>(رسالة الحسبة في الإسلام)</em> لابن تيمية (728هـ).</li>
+<li><strong>آداب المحتسب (3):</strong> الرفق في الاحتساب، التأني والصبر، العفة عن أموال الناس والهدايا.</li>
+<li><strong>ضوابط الاحتساب (6):</strong> الإخلاص والتجرد، تقديم الأهم على المهم، ألا يؤدي إنكار المنكر إلى منكر أشد (وتركه حينئذ لا يعني إقراره)، اتباع الوسائل المشروعة والاقتصار على <strong>المنكرات الظاهرة فقط</strong>، الشرع ميزان الحكم، التدرج بالحكمة.</li>
+<li><strong>درجات تغيير المنكر (اللجنة الدائمة):</strong> باليد (لولي الأمر ومن ينوب عنه كالوالد في بيته)، باللسان (النصح خشية الفتن)، بالقلب (أضعف الإيمان).</li>
+<li><strong>مهمات الحسبة (3 مجالات):</strong> <strong>الديني</strong> (العبادات كصلاة الجمعة والجماعة + الأخلاق العامة كمنع الخمور والسحرة، وتتولاه وزارة الشؤون الإسلامية وهيئة الأمر بالمعروف)، <strong>المدني</strong> (مراقبة الصناع وأرباب الحرف + الأبنية والطرقات + النظافة والمظاهر العامة)، <strong>الاقتصادي</strong> (المكاييل والموازين + منع الغش + سوق النقد + منع المعاملات المحرمة كالربا والميسر + منع الاحتكار).</li>
+</ul>
+<h4>الأولوية (11): الوحدة الحادية عشرة — وسائل ترسيخ أخلاقيات المهنة (<code>5.4%</code> | 36 ظهوراً)</h4>
+<ul>
+<li><strong>ثقافة التنفيذ (Execution Culture):</strong> مبدأ إداري يختص بكيفية تحويل المفاهيم والمبادئ والأخلاقيات والقيم والخطط والاستراتيجيات إلى نتائج وإنجازات.</li>
+<li><strong>رؤية الإسلام للسلوك (ابن تيمية):</strong> يربط بين الباطن (الإيمان في القلب) والظاهر (الأقوال والأفعال)، عكس <strong>النظرية الغربية</strong> التي تغفل الباطن وتهتم بالظاهر فقط.</li>
+<li><strong>العقبات الخمس أمام التزام الموظف:</strong> (1) ضعف الحس الديني والوطني، (2) غياب القدوة الحسنة، (3) فقدان روح التعاون والتفاهم بين الموظفين، (4) عدم تطبيق العقوبات، (5) التركيز على الربح هدفاً رئيساً وتقديمه على الأخلاق.</li>
+<li><strong>وسائل ترسيخ أخلاقيات المهنة (8):</strong> (1) <strong>تنمية الرقابة الذاتية</strong> ومرتبة الإحسان (ومثاله قول راعي الغنم لابن عمر: <strong>فأين الله؟</strong>)، (2) <strong>تصحيح الفهم الديني والوطني للوظيفة</strong>، (3) <strong>القدوة القيادية في العمل</strong> وخلو المدير من الخدوش الأخلاقية، (4) <strong>عمل لوائح أخلاقية وتوزيعها</strong> (بمراعاة: اعتمادها على الإسلام، ترتيب الأولويات، اختصارها في عبارات قصيرة واضحة، تجزئة المطلب لعناصر غير موهمة، وصياغتها بطريقة حية ملموسة، وإنشاء مركز للتغذية الراجعة)، (5) <strong>التقييم المستمر والمحاسبة العادلة</strong> (تخصيص العقوبة بالمقصر لأن <strong>الإفراط في العقوبة يولد أخلاقيات زائفة</strong>، ومكافأة الملتزم)، (6) <strong>تحقيق الرضا الوظيفي</strong> <em>(تقبل الفرد لعمله من جميع وجوهه وشعوره بالسعادة لممارسته، عبر العدالة وتوظيفه في تخصصه)</em>، (7) <strong>تطوير مهارات العاملين</strong>، (8) <strong>استعمال الوسائل التثقيفية والإعلامية</strong> وتعيين لجنة لمتابعة الجوانب الأخلاقية.</li>
+</ul>
+<h4>الأولوية (12): الوحدة العاشرة — دراسة لميثاق المهنة في بعض التخصصات (<code>1.7%</code> | 11 ظهوراً)</h4>
+<ul>
+<li><strong>سبب اختيار ميثاق مهنة التعليم (2):</strong> (1) الحاجة العامة إليها كونها <strong>أوسع مجالات التوظيف</strong> في بلادنا، (2) حاجة غير المتخصص بالتعليم لمعرفتها.</li>
+<li><strong>اعتماده:</strong> بالتوجيه السامي رقم <strong>(211 / م ب)</strong> بتاريخ <strong>(1427/1/8هـ)</strong>، ويتكون من <strong>مقدمة و(8) ثمان مواد</strong>، ويدعو المعلم للوسطية بعيداً عن الغلو.</li>
+<li><strong>المواد الثمان لميثاق أخلاقيات مهنة التعليم:</strong></li>
+<li><strong>م1:</strong> تعريفات (أخلاقيات التعليم، المعلم، الطالب). | <strong>م2:</strong> أهداف الميثاق (التوعية، تعزيز مكانة المعلم، حفزه لتمثل قيمه). | <strong>م3:</strong> رسالة التعليم المستمدة من الشريعة واعتزاز المعلم بها. | <strong>م4:</strong> المعلم وأداؤه المهني (القدوة، النمو المهني واجب أساسي، الرقيب الحقيقي بعد الله <strong>ضمير يقظ وحس ناقد</strong> والرقابة الخارجية لا ترقى للذاتية، ترسيخ المواطنة).</li>
+<li><strong>م5:</strong> المعلم وطلابه (<strong>لحمتها:</strong> الرغبة في نفعهم، <strong>وسداها:</strong> الشفقة والبر، <strong>وأساسها:</strong> المودة الحانية، <strong>وحارسها:</strong> الحزم الضروري، والعدل بينهم ونبذ العقاب البدني والنفسي). | <strong>م6:</strong> المعلم والمجتمع (تعزيز الانتماء والأمانة على وحدة الوطن). | <strong>م7:</strong> المعلم والمجتمع المدرسي (<strong>الثقة المتبادلة والعمل بروح الفريق الواحد</strong>). | <strong>م8:</strong> المعلم والأسرة (<strong>شريك الوالدين</strong> في التربية والتنشئة والتشاور معهما).</li>
+</ul>
+<hr />
+<h2>القسم الثاني: قائمة المحفوظات الحتمية (Must-Know List)</h2>
+<ul>
+<li><strong>أرقام لا يصح دخول الاختبار بدونها:</strong></li>
+<li>الأخلاقيات المهنية الرئيسة في المقرر = <strong>8</strong> | شروط المهنة = <strong>5</strong> | بنود عقد العمل = <strong>4</strong> | الضروريات (الكليات) الخمس = <strong>5</strong>.</li>
+<li>ورود كلمة <strong>الصدق</strong> ومشتقاتها في القرآن = نحو <strong>150 موضعاً</strong> | ورود <strong>التعاون</strong> في القرآن = <strong>11 مرة</strong>.</li>
+<li>خدمة أنس للنبي ﷺ = <strong>10 سنين</strong> | غزوات أم عطية الأنصارية = <strong>7 غزوات</strong> | تكليف العامل بعمل مختلف للضرورة (م60) = لا يتجاوز <strong>30 يوماً</strong> في السنة.</li>
+<li>نسبة المشاركة في القرار في <strong>التجربة اليابانية</strong> = <strong>60% إلى 80%</strong> | <strong>كوريا الجنوبية</strong> = القوة الاقتصادية <strong>العاشرة</strong> عالمياً في أقل من <strong>50 عاماً</strong>.</li>
+<li>آداب المعلم عند <strong>ابن جماعة</strong>: <strong>12 أدباً</strong> في نفسه و<strong>6 آداب</strong> في درسه | خصال الطبيب عند <strong>علي بن رضوان</strong> = <strong>7 خصال</strong>.</li>
+<li>ميثاق أخلاقيات مهنة التعليم: التوجيه السامي رقم <strong>211/م ب</strong> في <strong>1427/1/8هـ</strong> = <strong>مقدمة + 8 مواد</strong>.</li>
+<li><strong>أقوال العلماء الأكثر تكراراً في الاختبار:</strong></li>
+<li><strong>الغزالي:</strong> تعريف الخلق <em>(هيئة في النفس راسخة...)</em>.</li>
+<li><strong>القرطبي:</strong> الخُلُق = <strong>الطبع المتكلف</strong>، والخِيم (بالكسر) = <strong>الطبع الغريزي</strong>؛ والعمل في آية المزمل <strong>بمنزلة الجهاد</strong>.</li>
+<li><strong>ابن القيم:</strong> <em>(الدين كله هو الخلق)</em>؛ <em>(النية روح العمل وقائده وسائقه)</em>؛ تشبيه صدق الأقوال بالسنبلة والأعمال بالرأس.</li>
+<li><strong>ابن تيمية:</strong> <em>(الأصل في العبادات التوقيف، وفي العادات العفو)</em>؛ <em>(الصدق والعدل قرينان)</em>؛ <em>(إنا لا نولي أمرنا هذا من طلبه)</em>؛ ربط السلوك الباطن بالظاهر ضد النظرية الغربية.</li>
+<li><strong>الفضيل بن عياض:</strong> <em>(أحسن عملاً = أخلصه وأصوبه)</em>.</li>
+<li><strong>الراغب الأصفهاني:</strong> <em>(الصدق أحد أركان بقاء العالم وأصل المحمودات وركن النبوات)</em>.</li>
+<li><strong>ابن فارس:</strong> معاني الأمانة (سكون القلب والتصديق) والعفاف (الكف عن القبيح وقلة الشيء) في اللغة.</li>
+<li><strong>ابن الجوزي:</strong> أوجه الأمانة في القرآن ثلاثة <em>(الفرائض، الوديعة، العفة)</em>.</li>
+<li><strong>الماوردي:</strong> أقسام العفة <em>(عن المحارم وعن المآثم)</em>؛ وقوله <em>(العفة عن الأموال أيسر من العفة عن إذاعة الأسرار)</em>.</li>
+<li><strong>ابن الأثير:</strong> تفسير <em>(هدايا العمال غلول)</em>.</li>
+<li><strong>ابن حجر:</strong> فضل عمل داود بيده <em>(طلباً للأفضل لا عن حاجة)</em>؛ وضابط الشفاعة الحسنة <em>(ما أذن فيه الشرع دون ما لم يأذن فيه)</em>.</li>
+</ul>
+<hr />
+<h2>القسم الثالث: جداول المقارنات الحاسمة (Comparison Tables — لمنع الخلط في الخيارات)</h2>
+<h3>1. مقارنة المصطلحات المتقاربة لغةً واصطلاحاً (أخطر موضع خلط في الاختبار!)</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">المصطلح</th>
+<th style="text-align: left;">المعنى اللغوي (كلمة السر)</th>
+<th style="text-align: left;">المعنى الاصطلاحي (كلمة السر في الكتاب)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>الأخلاق / الخُلُق</strong></td>
+<td style="text-align: left;">جمع خُلُق: <strong>السجية والطبع</strong></td>
+<td style="text-align: left;"><strong>هيئة في النفس راسخة</strong> تصدر عنها الأفعال بسهولة ويسر بلا فكر وروية (الغزالي)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>الخَلْق / الخُلُق / الخِيم</strong></td>
+<td style="text-align: left;"><strong>الخَلْق (بالفتح):</strong> الصور المدركة <strong>بالبصر</strong><br><strong>الخُلُق (بالضم):</strong> السجايا المدركة <strong>بالبصيرة</strong></td>
+<td style="text-align: left;">عند القرطبي: <strong>الخُلُق</strong> = الطبع <strong>المتكلف</strong> | <strong>الخِيم (بالكسر)</strong> = الطبع <strong>الغريزي</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>المهنة</strong></td>
+<td style="text-align: left;"><strong>الحذق بالخدمة</strong> والعمل ونحوه</td>
+<td style="text-align: left;">نشاط يتخذه الشخص <strong>وسيلة للاكتساب</strong> بالطرق المشروعة (بمهارات وممارسات تدريبية)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>الإخلاص</strong></td>
+<td style="text-align: left;"><strong>الصفاء والنقاء</strong> والسلامة من الشوائب</td>
+<td style="text-align: left;"><strong>إفراد الله</strong> سبحانه بالقصد في الطاعة</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>الصدق</strong></td>
+<td style="text-align: left;"><strong>قوة الشيء</strong> قولاً وغيره (ضد الكذب)</td>
+<td style="text-align: left;">القول بما <strong>يطابق الواقع</strong> من غير زيادة ولا نقصان</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>الأمانة</strong></td>
+<td style="text-align: left;"><strong>سكون القلب</strong> + <strong>التصديق</strong> (ابن فارس)</td>
+<td style="text-align: left;">ضد الخيانة؛ كل ما عُهد به إلى الإنسان من <strong>التكاليف الشرعية وغيرها</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>التعفف (العفاف)</strong></td>
+<td style="text-align: left;"><strong>الكف عن القبيح</strong> + <strong>قلة الشيء</strong> (ابن فارس)</td>
+<td style="text-align: left;"><strong>الكف عن الحرام والسؤال</strong> من الناس</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>العدل</strong></td>
+<td style="text-align: left;"><strong>التسوية</strong></td>
+<td style="text-align: left;"><strong>وضع كل شيء في موضعه اللائق به</strong> من غير زيادة ولا نقصان</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>التعاون</strong></td>
+<td style="text-align: left;">العون هو <strong>الظهير</strong> (ومعوان: كثير المعونة)</td>
+<td style="text-align: left;">الإتيان بكل خصلة <strong>خير</strong> مأمور بها والامتناع عن كل خصلة <strong>شر</strong> منهي عنها قولاً وفعلاً</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>المبادرة</strong></td>
+<td style="text-align: left;"><strong>كمال الشيء وامتلاؤه</strong> + <strong>الإسراع إليه</strong></td>
+<td style="text-align: left;"><strong>اقتراح الأفكار المقبولة</strong> والمبادرة بعملها قبل الآخرين</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>الكفاءة</strong></td>
+<td style="text-align: left;"><strong>التساوي والمماثلة</strong> ﴿كُفُوًا أَحَدٌ﴾</td>
+<td style="text-align: left;"><strong>مجموعة من المعارف والمهارات والخبرة والسلوكيات</strong> تُلاحظ من خلال <strong>العمل الميداني</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>الإتقان</strong></td>
+<td style="text-align: left;"><strong>الإحكام</strong></td>
+<td style="text-align: left;"><strong>الأداء المتكامل من إنسان محترف</strong> في أي مجال عملي</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>الحسبة</strong></td>
+<td style="text-align: left;"><strong>الأجر</strong> (والاسم: الاحتساب)</td>
+<td style="text-align: left;"><strong>سلطة</strong> تخول صاحبها مباشرة <strong>الأمر بالمعروف</strong> إذا ظهر تركه و<strong>النهي عن المنكر</strong> إذا ظهر فعله</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>ثقافة التنفيذ</strong></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">مبدأ إداري يختص بـ <strong>تحويل المفاهيم والقيم والخطط والاستراتيجيات إلى نتائج وإنجازات</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>الرضا الوظيفي</strong></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;"><strong>تقبل الفرد لعمله</strong> من جميع وجوهه وشعوره بالسعادة لممارسته</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3>2. مقارنة مجموعات الفساد الإداري الأربع (الوحدة 12 — مضمونة في الاختبار!)</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">المجموعة</th>
+<th style="text-align: left;">معيارها في الكتاب</th>
+<th style="text-align: left;">الأمثلة الثلاثة الحصرية التابعة لها في الكتاب</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>1. الانحرافات التنظيمية</strong></td>
+<td style="text-align: left;">تتعلق بصفة أساسية <strong>بأداء العمل</strong> ومهامه</td>
+<td style="text-align: left;">1) عدم الالتزام بأوامر وتعليمات الرؤساء<br>2) امتناع الموظف عن أداء العمل<br>3) <strong>إفشاء أسرار العمل</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>2. الانحرافات السلوكية</strong></td>
+<td style="text-align: left;">تتعلق <strong>بمسلك الموظف الشخصي</strong> وتصرفه</td>
+<td style="text-align: left;">1) <strong>عدم المحافظة على كرامة الوظيفة</strong> (مخدرات/فعل مخل بالحياء)<br>2) <strong>سوء استعمال السلطة</strong> (خدمات شخصية وتسهيل لأقارب/معارف)<br>3) <strong>الوساطة</strong> (إعطاء حق لغير مستحق أو إعفاء من واجب)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>3. الانحرافات المالية</strong></td>
+<td style="text-align: left;">تتصل بسير العمل <strong>المالي</strong> للموظف</td>
+<td style="text-align: left;">1) مخالفة القواعد المالية<br>2) <strong>استغلال المنصب</strong> <em>(فرض بعض المال على المستفيدين بغير حق)</em><br>3) <strong>الإسراف في المال العام</strong> (أثاث، مقتنيات لأمور شخصية، حفلات)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>4. الانحرافات الجنائية</strong></td>
+<td style="text-align: left;">جرائم كبرى يعاقب عليها جنائياً</td>
+<td style="text-align: left;">1) <strong>الرشوة</strong><br>2) <strong>اختلاس المال العام</strong><br>3) <strong>التزوير</strong></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3>3. مقارنة الوظائف الإدارية الأربع وأخلاقياتها (الوحدة 8)</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">الوظيفة</th>
+<th style="text-align: left;">وصفها المفتاحي في الكتاب</th>
+<th style="text-align: left;">أخلاقياتها الخاصة في الكتاب (احذر الخلط بينها!)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>1. التخطيط</strong></td>
+<td style="text-align: left;"><strong>أول الوظائف</strong> الإدارية، تفكير لما قبل العمل لمواجهة متطلبات مستقبلية</td>
+<td style="text-align: left;">(4): مشروعية الهدف | الالتزام والوفاء بالوعد في تنفيذ الخطة | الحكمة ومراعاة الطاقات ﴿إِلَّا وُسْعَهَا﴾ | التوكل على الله وعدم الاعتماد على الأسباب</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>2. التنظيم</strong></td>
+<td style="text-align: left;"><strong>العمود الفقري</strong> للإدارة، يُبنى <strong>حول الوظائف لا الأشخاص</strong>، وفيه <strong>تقسيم العمل</strong></td>
+<td style="text-align: left;">(5): <strong>تفادي الازدواجية</strong> وتحديد المسؤوليات | إشاعة التعاون والتناصح | مراعاة <strong>الفروق الفردية</strong> عند التوزيع | الإصلاح بين المتخاصمين | التيسير الإداري</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>3. التوجيه</strong></td>
+<td style="text-align: left;"><strong>إرشاد الموظف</strong> إلى أفضل السبل لأداء عمله وتنفيذ القرارات</td>
+<td style="text-align: left;">(5): <strong>اللين والرحمة</strong> | <strong>الشورى</strong> قبل إصدار الأوامر | <strong>التثبت والتحقق</strong> قبل القرار ﴿فَتَبَيَّنُوا﴾ | <strong>الصبر</strong> بعد التوجيه | <strong>السمع والطاعة</strong> من المرؤوس</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>4. الرقابة</strong></td>
+<td style="text-align: left;">متابعة النشاط الإداري وفحصه بهدف <strong>التقويم أو التغيير</strong> (وأجهزتها: المظالم، المراقبة العامة، المالية، الشعبية)</td>
+<td style="text-align: left;">(4): استشعار <strong>المراقبة الربانية</strong> (أشدها تأثيراً) | الالتزام بالرقابة الإدارية والإشرافية | <strong>تقديم النصيحة</strong> | <strong>التواضع وخفض الجناح</strong></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3>4. مقارنات سريعة أخرى تتكرر في الخيارات المضللة</h3>
+<ul>
+<li><strong>أهمية الأخلاق vs آثار الأخلاق (و1):</strong> <em>كمال الإيمان / ثقل الميزان / درجة الصائم القائم / قرب المجلس من النبي ﷺ</em> = من <strong>أهمية وفضل الخلق الحسن</strong>؛ أما <em>كسب رضا الله / نشر المودة / إنجاز الأعمال وزيادة الإنتاج / مكافحة الجرائم والانحرافات</em> = من <strong>آثار الأخلاق الحسنة على الفرد والمجتمع</strong>.</li>
+<li><strong>كتب الطب المتضمنة vs المؤلفة خاصة (و9):</strong></li>
+<li><strong>تضمنت آداب الطب ضمن موضوعات أوسع:</strong> <em>(عيون الأنباء في طبقات الأطباء)</em> لابن أبي أصيبعة + <em>(المدخل)</em> لابن الحاج.</li>
+<li><strong>أُلفت خاصةً في أدب الطبيب:</strong> <em>(أدب الطبيب)</em> للرهاوي + <em>(رسالة في بيان الحاجة إلى الطب وآداب الأطباء ووصاياهم)</em> للشيرازي.</li>
+<li><strong>آداب المحتسب (3) vs ضوابط الاحتساب (6) (و9):</strong> <em>الرفق، التأني والصبر، العفة عن أموال الناس</em> = <strong>آداب المحتسب</strong>؛ أما <em>الإخلاص والتجرد، تقديم الأهم على المهم، عدم أيلولته لمنكر أشد، الوسائل المشروعة والمنكرات الظاهرة، الشرع ميزان الحكم، التدرج</em> = <strong>ضوابط الاحتساب</strong>.</li>
+<li><strong>خريطة مواد الأنظمة السعودية في الملخص:</strong></li>
+<li><strong>نظام العمل:</strong> <strong>م60</strong> (منع تكليف عمل مختلف إلا لضرورة ≤ 30 يوماً) | <strong>م61</strong> (معاملة العامل بالاحترام اللائق) | <strong>م63</strong> (منع دخول المواد المحرمة لأماكن العمل) | <strong>م65</strong> (العناية بالآلات وإعادة المواد غير المستهلكة) | <strong>م78</strong> (طلب المفصول بغير حق إعادته) | <strong>م80</strong> (فسخ العقد دون مكافأة عند الإخلال الجوهري، أو السلوك المخل بالشرف، أو التزوير، أو إفشاء الأسرار الصناعية والتجارية) | <strong>م81</strong> (ترك العامل للعمل دون إشعار مع كامل حقوقه عند الخطر الجسيم، أو الغش في التعاقد، أو الاعتداء والإهانة) | <strong>م103</strong> (فترة الصلاة والطعام والراحة) | <strong>م112</strong> (إجازة الأعياد بأجر كامل) | <strong>م161</strong> (منع تشغيل الأحداث في الأعمال الخطرة).</li>
+<li><strong>نظام الخدمة المدنية:</strong> <strong>م1 و م4</strong> (الجدارة أساس الاختيار) | <strong>م11</strong> (تخصيص وقت الدوام للعمل، تنفيذ الأوامر بدقة، آداب اللياقة، الترفع عما يخل بشرف الوظيفة داخل العمل وخارجه) | <strong>م12</strong> (حظر استغلال النفوذ والرشوة والهدايا، وحظر إفشاء الأسرار <strong>ولو بعد ترك الخدمة</strong> م12/هـ) | <strong>م30/ز</strong> (الفصل التأديبي) | <strong>م36</strong> (التقارير الدورية).</li>
+</ul>
+<hr />
+<h2>القسم الرابع: مفاتيح الحفظ الذهنية السريعة (Memory Aids / Mnemonics)</h2>
+<ul>
+<li><strong>الأخلاقيات المهنية الثماني:</strong> <strong>«إصـأع عـحـتـم»</strong> ← (<strong>إ</strong>خلاص، <strong>ص</strong>دق، <strong>أ</strong>مانة، <strong>ع</strong>فاف، <strong>ع</strong>دل، <strong>ح</strong>سن تعامل، <strong>ت</strong>عاون، <strong>م</strong>بادرة).</li>
+<li><strong>شروط المهنة الخمسة (و3):</strong> <strong>«مـن عـمـح»</strong> ← (<strong>م</strong>شروعاً، <strong>ن</strong>افعاً، <strong>ع</strong>قد يوفى به، لا يؤدي لـ<strong>م</strong>حرم، ا<strong>ح</strong>ترام العامل).</li>
+<li><strong>بنود عقد العمل الأربعة (و3):</strong> <strong>«نـمـخـأ»</strong> ← (<strong>ن</strong>وع العمل وحجمه، <strong>م</strong>دته، بلا <strong>خ</strong>طر على العامل، تحديد <strong>أ</strong>جرته).</li>
+<li><strong>وسائل علاج البطالة الست (و2):</strong> <strong>«تـمـق تـمـن»</strong> ← (<strong>ت</strong>أهيل الشباب، استثمار ال<strong>م</strong>وارد، <strong>ق</strong>روض حسنة، <strong>ت</strong>وزيع الثروات، <strong>م</strong>نع الاحتكار، <strong>ن</strong>شر المفهوم الشرعي).</li>
+<li><strong>أوجه الأمانة في القرآن لابن الجوزي (و5):</strong> <strong>«فـوع»</strong> ← (<strong>ف</strong>رائض، <strong>و</strong>ديعة، <strong>ع</strong>فة).</li>
+<li><strong>أنواع الصدق الخمسة (و4):</strong> <strong>«وَقَـنَـشَـم»</strong> ← (<strong>و</strong>عد، <strong>ق</strong>ول، <strong>ن</strong>قل علمي، <strong>ش</strong>هادة، <strong>م</strong>عاملة).</li>
+<li><strong>أسباب ضعف الإتقان الأربعة (و7):</strong> <strong>«مـمـقـج»</strong> ← (ضعف <strong>م</strong>راقبة الله، إهمال ال<strong>م</strong>رجعية، عدم النظر ل<strong>ق</strong>يمة العمل، ال<strong>ج</strong>هل بمتطلباته).</li>
+<li><strong>الوظائف الإدارية الأربع بالترتيب (و8):</strong> <strong>«خـنـجـر»</strong> ← (ت<strong>خ</strong>طيط، ت<strong>ن</strong>ظيم، تو<strong>ج</strong>يه، <strong>ر</strong>قابة).</li>
+<li><strong>الأجهزة الرقابية الأربعة (و8):</strong> <strong>«مـمـمـش»</strong> ← (ديوان ال<strong>م</strong>ظالم، ديوان ال<strong>م</strong>راقبة العامة، وزارة ال<strong>م</strong>الية، الرقابة ال<strong>ش</strong>عبية).</li>
+<li><strong>العقبات الخمس أمام التزام الموظف (و11):</strong> <strong>«حـقـتـعـر»</strong> ← (ضعف ال<strong>ح</strong>س الديني والوطني، غياب ال<strong>ق</strong>دوة، فقدان ال<strong>ت</strong>عاون، عدم تطبيق ال<strong>ع</strong>قوبات، التركيز على ال<strong>ر</strong>بح).</li>
+<li><strong>مجموعات الفساد الإداري الأربع (و12):</strong> <strong>«تـسـمـج»</strong> ← (<strong>ت</strong>نظيمية، <strong>س</strong>لوكية، <strong>م</strong>الية، <strong>ج</strong>نائية).</li>
+<li><strong>مظاهر الغش الوظيفي الأربعة (و12):</strong> <strong>«طـمـشـخ»</strong> ← (تقارير <strong>ط</strong>بية كاذبة، <strong>م</strong>خططات إنشائية/صناعية، <strong>ش</strong>هادات مزورة، غش ا<strong>خ</strong>تبارات).</li>
+</ul>
+<hr />
+    </section>
+
+    <!-- Part 2: All 82 Study Pack Questions (40 New Practice Exam + 42 Active Recall) as Interactive 4-Option MCQs -->
+    <section id="quizSection">
+      <div class="controls-card">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+          <strong style="font-size:1rem;">🎯 الاختبار التفاعلي الشامل للحقيبة الدراسية (82 سؤال اختيار من متعدد — 4 خيارات أ–د)</strong>
+          <span id="completionText" style="font-size:0.8rem;color:var(--text-muted);font-weight:700;">الإنجاز: 0 من 82 (0%)</span>
+        </div>
+
+        <div class="filters-grid">
+          <div class="field-group">
+            <label class="field-label" for="secFilter">قسم الأسئلة في الحقيبة</label>
+            <select id="secFilter" onchange="applyFilters()">
+              <option value="all">جميع أسئلة الحقيبة (82 سؤالاً)</option>
+              <option value="practice">الاختبار التجريبي الجديد — زوايا لم ترد سابقاً (40 سؤالاً)</option>
+              <option value="recall">أسئلة الاسترجاع النشط والتعريفات والمقارنات (42 سؤالاً)</option>
+              <option value="wrong_only">إجاباتي الخاطئة فقط (لمراجعتها)</option>
+              <option value="unanswered">غير المجاب عنها فقط</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="unitFilter">الوحدة الدراسية (مرتبة حسب الأولوية)</label>
+            <select id="unitFilter" onchange="onUnitChange()">
+              <option value="all">جميع الوحدات (حسب الأولوية 1 ← 12)</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="topicFilter">الموضوع الدقيق</label>
+            <select id="topicFilter" onchange="applyFilters()">
+              <option value="all">جميع الموضوعات</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="searchInput">بحث سريع في الأسئلة</label>
+            <input type="search" id="searchInput" placeholder="ابحث عن مفهوم، عالم، أو رقم مادة..." oninput="applyFilters()" />
+          </div>
+        </div>
+
+        <div class="actions-row">
+          <div class="btn-group">
+            <button type="button" class="btn btn-primary" onclick="shuffleQuestions()">🔀 خلط الأسئلة والخيارات</button>
+            <button type="button" class="btn" id="restoreBtn" onclick="restorePriorityOrder()" style="display:none;">🔥 الترتيب حسب الأولوية</button>
+            <button type="button" class="btn btn-danger" onclick="askReset()">🔄 إخفاء الإجابات / إعادة الاختبار</button>
+          </div>
+          <div class="btn-group">
+            <button type="button" class="btn" id="confirmResetBtn" onclick="doResetNow()" style="display:none;background:var(--wrong-border);color:#fff;border-color:var(--wrong-border);">تأكيد مسح الإجابات الآن؟</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="questionsList"></div>
+    </section>
+
+  </main>
+
+  <script>
+    const PACK_QUESTIONS = [{"id":"SP_P40","num":40,"section":"practice","section_label":"الاختبار التجريبي الجديد (س40)","unit_num":12,"priority":1,"unit":"الوحدة الثانية عشرة: المخالفات الشرعية في المهنة (الأولوية 1 🔥)","topic":"عناية الأنظمة السعودية بحفظ الأسرار","question":"حظرت المادة (12 / فقرة هـ) من نظام الخدمة المدنية على الموظف إفشاء الأسرار التي يطلع عليها بحكم وظيفته، ونصت على استمرار هذا الحظر:","options":["ولو بعد تركه الخدمة","طوال فترة التجربة فقط","لمدة سنة واحدة بعد انتهاء العقد","إلى يوم التقاعد فقط"],"correctIndex":0,"explanation":"نص الكتاب (ص45): أكد نظام الخدمة المدنية في مادته الثانية عشرة / فقرة هـ: يحظر على الموظف خاصة إفشاء الأسرار التي يطلع عليها بحكم وظيفته ولو بعد تركه الخدمة.","order_num":1},{"id":"SP_R40","num":80,"section":"recall","section_label":"استرجاع نشط ومقارنات (س40)","unit_num":12,"priority":1,"unit":"الوحدة الثانية عشرة: المخالفات الشرعية في المهنة (الأولوية 1 🔥)","topic":"مجموعات الفساد الإداري الأربع","question":"ما الفرز الدقيق لمجموعات (الفساد الإداري الأربع) في الكتاب؟","options":["تنظيمية (الرشوة والتزوير)، سلوكية (الإسراف المالي)، مالية (إفشاء الأسرار)، جنائية (مخالفة أوامر الرئيس)","تنظيمية (مخالفة الأوامر/الامتناع/إفشاء السر)، سلوكية (كرامة الوظيفة/سوء استعمال السلطة للأقارب/الوساطة)، مالية (مخالفة القواعد/استغلال المنصب بفرض مال/إسراف)، جنائية (رشوة/اختلاس/تزوير)","جميع المخالفات الإدارية تُصنف ضمن الانحرافات الجنائية دون تفريق","تنظيمية (الوساطة)، سلوكية (اختلاس المال العام)، مالية (الامتناع عن العمل)، جنائية (سوء استعمال السلطة)"],"correctIndex":1,"explanation":"نص الكتاب (ص41): المجموعات الأربع للفساد الإداري هي: التنظيمية، السلوكية، المالية، والجنائية بأمثلتها الثلاثة لكل مجموعة.","order_num":2},{"id":"SP_R41","num":81,"section":"recall","section_label":"استرجاع نشط ومقارنات (س41)","unit_num":12,"priority":1,"unit":"الوحدة الثانية عشرة: المخالفات الشرعية في المهنة (الأولوية 1 🔥)","topic":"السرقة والرشوة والغش ومظاهره","question":"ما التعريف الدقيق لـ (الغش) في الكتاب، وما مظاهره الأربعة في أداء الوظيفة؟","options":["إفشاء ما طُلب كتمانه؛ ومظاهره: تسريب الوثائق السرية والعسكرية والاقتصادية","خلط الرديء بالجيد لإظهار الشيء على غير حقيقته لمنفعة شخصية؛ ومظاهره: تقارير طبية غير واقعية، مخططات إنشائية/صناعية، شهادات مزورة، وغش الاختبارات","أخذ نصاب محرز خفية؛ ومظاهره: اختلاس العهدة، وتبديد الأثاث، وقبول الهدايا، والرشوة","ما يعطى لموظف لإبطال حق؛ ومظاهره: الوساطة، والمحسوبية، واستغلال النفوذ، وإفشاء السر"],"correctIndex":1,"explanation":"نص الكتاب (ص43): الغش: ما يخلط من الرديء بالجيد بغرض إظهار الشيء على غير حقيقته لتحقيق منفعة شخصية؛ ومظاهره الأربعة: التقارير الطبية الكاذبة، المخططات الإنشائية/الصناعية، الشهادات المزورة، والغش في الاختبارات.","order_num":3},{"id":"SP_R42","num":82,"section":"recall","section_label":"استرجاع نشط ومقارنات (س42)","unit_num":12,"priority":1,"unit":"الوحدة الثانية عشرة: المخالفات الشرعية في المهنة (الأولوية 1 🔥)","topic":"ضابط الشفاعة الحسنة ومعيارا تمييز السر","question":"ما ضابط (الشفاعة الحسنة) عند ابن حجر؟ وما الفرق بين (المعيار الشكلي) و(المعيار الموضوعي) للسر؟","options":["ضابط الشفاعة: (ما أذن فيه الشرع دون ما لم يأذن فيه)؛ والمعيار الشكلي بلفظ (سري/داخلي) في الديباجة، والموضوعي بتعلقه بشؤون سياسية أو اقتصادية أو عسكرية خطيرة","ضابط الشفاعة: عدم أخذ مقابل مالي فقط؛ والمعياران الشكلي والموضوعي مترادفان","ضابط الشفاعة: موافقة المدير؛ والمعيار الشكلي يخص الأسرار العسكرية، والموضوعي يخص الأسرار الشخصية","ضابط الشفاعة: قرابة المشفوع له؛ والمعيار الشكلي ينتهي بترك الخدمة بخلاف الموضوعي"],"correctIndex":0,"explanation":"نص الكتاب (ص44–45): ضابط ابن حجر للشفاعة الحسنة: (ما أذن فيه الشرع دون ما لم يأذن فيه)؛ ومعيارا تمييز الأسرار: الشكلي (اصطلاح سري أو داخلي)، والموضوعي (شأن سياسي أو اقتصادي أو عسكري مهم يُخشى استفادة الأعداء منه).","order_num":4},{"id":"SP_P31","num":31,"section":"practice","section_label":"الاختبار التجريبي الجديد (س31)","unit_num":8,"priority":2,"unit":"الوحدة الثامنة: أخلاقيات الإدارة (الأولوية 2 🔥)","topic":"الوظيفة الأولى: التخطيط","question":"استدل الكتاب بحديث سعد بن أبي وقاص رضي الله عنه (الثلث والثلث كثير، إنك أن تذر ورثتك أغنياء...) وتدبير الهجرة النبوية على وظيفة:","options":["التخطيط","الرقابة","التوجيه","التنظيم"],"correctIndex":0,"explanation":"نص الكتاب (ص30): عرف المسلمون التخطيط من هدايات القرآن الكريم والسنة النبوية (حديث سعد بن أبي وقاص) وسيرة رسول الله ﷺ في تخطيطه لهجرته.","order_num":5},{"id":"SP_P32","num":32,"section":"practice","section_label":"الاختبار التجريبي الجديد (س32)","unit_num":8,"priority":2,"unit":"الوحدة الثامنة: أخلاقيات الإدارة (الأولوية 2 🔥)","topic":"ركنا الإدارة الإسلامية","question":"استدل شيخ الإسلام ابن تيمية بحديث (إنا لا نولي أمرنا هذا من طلبه) في أخلاقيات الإدارة على:","options":["قصر الرقابة الإدارية على ديوان المظالم","منع تقديم الرجل لكونه طلب الولاية بل يولّى الأصلح","استحباب المبادرة لطلب المناصب القيادية","تفويض الصلاحيات للمرؤوسين"],"correctIndex":1,"explanation":"نص الكتاب (ص32): يقول ابن تيمية: فيجب على كل من ولي شيئاً من أمر المسلمين أن يستعمل الأصلح ولا يقدم الرجل لكونه طلب الولاية؛ لحديث (إنا لا نولي أمرنا هذا من طلبه).","order_num":6},{"id":"SP_R30","num":70,"section":"recall","section_label":"استرجاع نشط ومقارنات (س30)","unit_num":8,"priority":2,"unit":"الوحدة الثامنة: أخلاقيات الإدارة (الأولوية 2 🔥)","topic":"نطاق الأخلاق الإدارية وركناها","question":"أيهما أوسع نطاقاً (الأخلاق الإدارية أم المهنية)؟ وما الركنان الأساسيان اللذان ترتكز عليهما أخلاق الإدارة الإسلامية؟","options":["الأخلاق المهنية أوسع من الإدارية؛ وركناها: المركزية والرقابة الخارجية","هما متساويتان في النطاق؛ وركناها: الربح المادي والأقدمية الوظيفية","الأخلاق الإدارية أضيق نطاقاً؛ وركناها: الشفاعة والمجاملة","الأخلاق الإدارية أوسع من المهنية؛ وركناها: (1) القوة والأمانة في إثبات الصلاحية، و(2) الكفاءة لشغل الوظيفة"],"correctIndex":3,"explanation":"نص الكتاب (ص30، 32): الأخلاق الإدارية أوسع من الأخلاق المهنية؛ وترتكز أخلاق الإدارة الإسلامية على ركنين أساسيين: القوة والأمانة، والكفاءة لشغل الوظيفة.","order_num":7},{"id":"SP_R31","num":71,"section":"recall","section_label":"استرجاع نشط ومقارنات (س31)","unit_num":8,"priority":2,"unit":"الوحدة الثامنة: أخلاقيات الإدارة (الأولوية 2 🔥)","topic":"التخطيط والتنظيم في الإدارة","question":"ما أول الوظائف الإدارية؟ وما الوظيفة التي تعدّ (العمود الفقري للإدارة) وحول ماذا يجري بناؤها؟","options":["أولها التخطيط؛ والعمود الفقري هو التنظيم، ويجري بناؤه حول الوظائف لا حول الأشخاص","أولها الرقابة؛ والعمود الفقري هو التخطيط، ويجري بناؤه حول الموارد المالية","أولها التنظيم؛ والعمود الفقري هو التوجيه، ويجري بناؤه حول الأشخاص القياديين","أولها التوجيه؛ والعمود الفقري هو الرقابة الشعبية"],"correctIndex":0,"explanation":"نص الكتاب (ص30–31): التخطيط هو أول الوظائف الإدارية؛ والتنظيم يعتبر العمود الفقري لنجاح الإدارة ومن ضمانات نجاحه أن يجري بناؤه حول الوظائف لا حول الأشخاص.","order_num":8},{"id":"SP_R32","num":72,"section":"recall","section_label":"استرجاع نشط ومقارنات (س32)","unit_num":8,"priority":2,"unit":"الوحدة الثامنة: أخلاقيات الإدارة (الأولوية 2 🔥)","topic":"أجهزة الرقابة وأشد أنواعها تأثيراً","question":"ما الأجهزة الأربعة التي تقوم على الرقابة في الإدارة الإسلامية؟ وما أشد أنواع الرقابة تأثيراً على سلوك المؤمن؟","options":["مجلس الخدمة المدنية، وهيئة الخبراء، والبنك المركزي، والإعلام؛ وأشدها الرقابة الشعبية","المحاكم العمالية، والشرطة، والبلديات، والغرف التجارية؛ وأشدها تأثيراً الرقابة الإدارية","ديوان المظالم، وديوان المراقبة العامة، ووزارة المالية، والرقابة الشعبية؛ وأشدها تأثيراً المراقبة الربانية","المدير المباشر، والمراجع الداخلي، والمستفيد، والأسرة؛ وأشدها العقوبة المالية"],"correctIndex":2,"explanation":"نص الكتاب (ص32): أجهزة الرقابة أربعة: ديوان المظالم، ديوان المراقبة العامة، وزارة المالية، والرقابة الشعبية؛ وأول أخلاقياتها استشعار المراقبة الربانية وهي أشدها تأثيراً على سلوك المؤمن.","order_num":9},{"id":"SP_R33","num":73,"section":"recall","section_label":"استرجاع نشط ومقارنات (س33)","unit_num":8,"priority":2,"unit":"الوحدة الثامنة: أخلاقيات الإدارة (الأولوية 2 🔥)","topic":"فرز أخلاقيات الوظائف الإدارية الأربع","question":"ما النسبة الصحيحة لكل خُلُق إداري إلى وظيفته: (تفادي الازدواجية)، (التثبت والتحقق)، (التواضع وخفض الجناح)، (عدم الاعتماد على الأسباب)؟","options":["جميع الأخلاقيات الأربعة تندرج تحت وظيفة الرقابة الإدارية وحدها","تفادي الازدواجية (التخطيط)، التثبت والتحقق (الرقابة)، التواضع (التنظيم)، عدم الاعتماد على الأسباب (التوجيه)","تفادي الازدواجية (التوجيه)، التثبت والتحقق (التنظيم)، التواضع (التخطيط)، عدم الاعتماد على الأسباب (الرقابة)","تفادي الازدواجية (التنظيم)، التثبت والتحقق (التوجيه)، التواضع وخفض الجناح (الرقابة)، عدم الاعتماد على الأسباب (التخطيط)"],"correctIndex":3,"explanation":"نص الكتاب (ص30–32): عدم الاعتماد على الأسباب من أخلاقيات التخطيط، وتفادي الازدواجية من التنظيم، والتثبت والتحقق من التوجيه، والتواضع وخفض الجناح من الرقابة.","order_num":10},{"id":"SP_P7","num":7,"section":"practice","section_label":"الاختبار التجريبي الجديد (س7)","unit_num":3,"priority":3,"unit":"الوحدة الثالثة: شروط المهنة (الأولوية 3 🔥)","topic":"عقد العمل ومواد نظام العمل","question":"نصت المادة (60) من نظام العمل على عدم جواز تكليف العامل بعمل يختلف اختلافاً جوهرياً عن المتفق عليه بغير موافقته الكتابية إلا للضرورة وبمدة لا تتجاوز:","options":["تسعين يوماً في السنة","ستين يوماً في السنة","ثلاثين يوماً في السنة","خمسة عشر يوماً في السنة"],"correctIndex":2,"explanation":"نص الكتاب (ص11): المادة الستون من نظام العمل: لا يجوز تكليف العامل بعمل يختلف اختلافاً جوهرياً عن العمل المتفق عليه بغير موافقته الكتابية إلا في حالات الضرورة ولمدة لا تتجاوز ثلاثين يوماً في السنة.","order_num":11},{"id":"SP_P8","num":8,"section":"practice","section_label":"الاختبار التجريبي الجديد (س8)","unit_num":3,"priority":3,"unit":"الوحدة الثالثة: شروط المهنة (الأولوية 3 🔥)","topic":"احترام العامل ومواد نظام العمل","question":"المادة من نظام العمل التي تلزم صاحب العمل بإعطاء فترة للصلاة والطعام والراحة أثناء العمل هي المادة:","options":["الثالثة والستون (63)","الثانية عشرة بعد المائة (112)","الحادية والستون بعد المائة (161)","الثالثة بعد المائة (103)"],"correctIndex":3,"explanation":"نص الكتاب (ص12): المادة الثالثة بعد المائة (103): يلتزم صاحب العمل بإعطاء فترة للصلاة والطعام والراحة بطريقة تنظمها المنشأة أثناء العمل.","order_num":12},{"id":"SP_P9","num":9,"section":"practice","section_label":"الاختبار التجريبي الجديد (س9)","unit_num":3,"priority":3,"unit":"الوحدة الثالثة: شروط المهنة (الأولوية 3 🔥)","topic":"احترام العامل ومواد نظام العمل","question":"نصت المادة (161) من نظام العمل السعودي على أنه لا يجوز في الأعمال الخطرة أو الصناعات الضارة تشغيل:","options":["المتدربين","المتعاقدين بعقود مؤقتة","الأحداث","الوافدين"],"correctIndex":2,"explanation":"نص الكتاب (ص12): المادة الحادية والستون بعد المائة (161): لا يجوز تشغيل الأحداث في الأعمال الخطرة أو الصناعات الضارة أو في المهن التي تعرض صحتهم أو سلامتهم أو أخلاقهم للخطر.","order_num":13},{"id":"SP_P10","num":10,"section":"practice","section_label":"الاختبار التجريبي الجديد (س10)","unit_num":3,"priority":3,"unit":"الوحدة الثالثة: شروط المهنة (الأولوية 3 🔥)","topic":"ضوابط عمل المرأة","question":"استدل الكتاب بحديث أم عطية الأنصارية رضي الله عنها (غزوت مع رسول الله ﷺ سبع غزوات... أداوي الجرحى) على:","options":["أحكام عقود الإجارة وتحديد الأجرة","مشروعية عمل المرأة المسلمة في الميادين التي تتلاءم وطبيعتها","جواز الخلوة في الأعمال الميدانية","وجوب الهجرة للعمل خارج الوطن"],"correctIndex":1,"explanation":"نص الكتاب (ص12): ولا يقصد من ذلك منع المرأة من العمل بل قد عملت المرأة المسلمة في كثير من ميادين العمل التي تتلاءم وطبيعتها لا سيما إسعاف الجرحى كما في حديث أم عطية الأنصارية.","order_num":14},{"id":"SP_R8","num":48,"section":"recall","section_label":"استرجاع نشط ومقارنات (س8)","unit_num":3,"priority":3,"unit":"الوحدة الثالثة: شروط المهنة (الأولوية 3 🔥)","topic":"قاعدة ابن تيمية في العبادات والعادات","question":"ما القاعدة التي قررها شيخ الإسلام ابن تيمية في الفرق بين الأصل في العبادات والأصل في العادات (المعاملات)؟","options":["الأصل في العبادات التوقيف (فلا يشرع إلا ما شرعه الله)، والأصل في العادات العفو (فلا يحظر إلا ما حرمه)","الأصل في العبادات العفو والإباحة، والأصل في العادات التوقيف والمنع","الأصل في العبادات والعادات معاً التوقيف حتى يرد دليل إباحة","الأصل في العبادات القياس، والأصل في العادات الاستحسان"],"correctIndex":0,"explanation":"نص الكتاب (ص10): يقول ابن تيمية رحمه الله: الأصل في العبادات التوقيف فلا يشرع منها إلا ما شرعه الله تعالى، والعادات الأصل فيها العفو فلا يحظر منها إلا ما حرمه.","order_num":15},{"id":"SP_R9","num":49,"section":"recall","section_label":"استرجاع نشط ومقارنات (س9)","unit_num":3,"priority":3,"unit":"الوحدة الثالثة: شروط المهنة (الأولوية 3 🔥)","topic":"المادة 63 من نظام العمل والعقوبة المركبة","question":"ما نوع العقوبة المترتبة إذا قام نشاط شركة أو مؤسسة على أمر محرم شرعاً وفق المادة (63) من نظام العمل؟","options":["عقوبة مركبة من العقوبة الشرعية والعقوبة النظامية","عقوبة شرعية فقط تسقط معها العقوبة النظامية","عقوبة نظامية إدارية فقط دون عقوبة شرعية","غرامة مالية يسيرة دون المساس بنشاط المؤسسة"],"correctIndex":0,"explanation":"نص الكتاب (ص10): وإذا كان نشاط الشركة أو المؤسسة قائماً على المحرم فالعقوبة في هذه الحالة مركبة من العقوبة الشرعية والعقوبة النظامية.","order_num":16},{"id":"SP_R10","num":50,"section":"recall","section_label":"استرجاع نشط ومقارنات (س10)","unit_num":3,"priority":3,"unit":"الوحدة الثالثة: شروط المهنة (الأولوية 3 🔥)","topic":"أنواع الضرر الثلاثة في المهنة","question":"ما التمثيل الصحيح لأنواع الضرر الثلاثة المحرمة في المهنة (المعنوي، الأخلاقي، الحسي)؟","options":["المعنوي: تأخير الأجور، والأخلاقي: غياب الموظف، والحسي: ازدواجية السلطات","المعنوي: التشكيك في العقيدة، والأخلاقي: الإعلام الفاضح والإباحية، والحسي: التدخين والخمور والأدوية المقلدة","المعنوي: الاحتكار، والأخلاقي: التطفيف، والحسي: الوساطة","المعنوي: التدخين والأدوية المغشوشة، والأخلاقي: التشكيك بالعقيدة، والحسي: المواقع الإباحية"],"correctIndex":1,"explanation":"نص الكتاب (ص10): الضرر المعنوي كالإضرار بالعقيدة والفكر، والضرر الأخلاقي كالإعلام الفاضح والمواقع الإباحية، والضرر الحسي كالإضرار بالجسد والصحة كالتدخين والخمور والأدوية المقلدة.","order_num":17},{"id":"SP_R11","num":51,"section":"recall","section_label":"استرجاع نشط ومقارنات (س11)","unit_num":3,"priority":3,"unit":"الوحدة الثالثة: شروط المهنة (الأولوية 3 🔥)","topic":"عقد العمل ومشتملاته الأربعة","question":"من أي أنواع العقود يُعدّ (عقد العمل) في الفقه الإسلامي؟ وما مشتملاته الأربعة لدفع الغرر؟","options":["من عقود المضاربة؛ ويشتمل على: رأس المال، ونسبة الربح، والرهن، والكفيل","من عقود الجعالة؛ ولا يشترط فيه تحديد المدة ولا بيان حجم العمل","من عقود الإجارة؛ ويشتمل على: بيان نوع العمل وحجمه، ومدته، وعدم خطورته على العامل، وتحديد أجرته","من عقود الوكالة؛ ويشتمل على: التفويض المطلق، وعدم تحديد المدة، ومشاركة الأرباح"],"correctIndex":2,"explanation":"نص الكتاب (ص11): عقد العمل من أنواع عقود الإجارة، وينبغي أن يشتمل على: بيان نوع العمل وحجمه، بيان المدة المشروطة، ألا يشكل خطراً على حياة العامل أو صحته، وتحديد أجرة العمل.","order_num":18},{"id":"SP_R12","num":52,"section":"recall","section_label":"استرجاع نشط ومقارنات (س12)","unit_num":3,"priority":3,"unit":"الوحدة الثالثة: شروط المهنة (الأولوية 3 🔥)","topic":"سد الذرائع والوسائل لها حكم المقاصد","question":"ما المقصود بقاعدة (الوسائل لها حكم المقاصد) في الشرط الرابع للمهنة مع مثالها في الكتاب؟","options":["أن العقود الفاسدة تصححها النية الحسنة لصاحب العمل","أن العمل المشروع في أصله يصبح محرماً إذا أدى إلى ارتكاب محرم؛ كبيع العنب لمن يجعله خمراً أو السلاح لمن يحارب المسلمين","أن أجرة العامل تتحدد بحسب نتيجة الربح والخسارة للشركة","أن الغاية النبيلة تبرر استعمال الوسائل غير المشروعة في الكسب"],"correctIndex":1,"explanation":"نص الكتاب (ص12): ربما يكون العمل في أصله مشروعاً لكنه يؤدي إلى ارتكاب محرم فيصبح العمل محرماً فالوسائل لها حكم المقاصد؛ مثل جمع العنب أو بيعه لمن يجعله خمراً وبيع السلاح لمن يحارب المسلمين.","order_num":19},{"id":"SP_P19","num":19,"section":"practice","section_label":"الاختبار التجريبي الجديد (س19)","unit_num":5,"priority":4,"unit":"الوحدة الخامسة: خلق الأمانة والعفاف والعدل (الأولوية 4 🔥)","topic":"منزلة الأمانة في الإسلام","question":"حديث أبي موسى رضي الله عنه: (الخازن المسلم الأمين الذي ينفذ ما أُمر به كاملاً موفراً طيبةً به نفسه... أحد المتصدقين) شاهد على خلق:","options":["التخطيط","المبادرة","الحسبة","الأمانة"],"correctIndex":3,"explanation":"نص الكتاب (ص18): وأداء العمل بأمانة وصدق صدقة وقربى، فعن أبي موسى عن النبي ﷺ قال: (الخازن المسلم الأمين... أحد المتصدقين).","order_num":20},{"id":"SP_P20","num":20,"section":"practice","section_label":"الاختبار التجريبي الجديد (س20)","unit_num":5,"priority":4,"unit":"الوحدة الخامسة: خلق الأمانة والعفاف والعدل (الأولوية 4 🔥)","topic":"الأمانة في أخلاقيات المهنة","question":"«حفاظ المهني على مصالح المهنة الحقيقية لا مصلحته الشخصية، وألا يسرف في الإنفاق ويحافظ على المال العام للمؤسسة» يدخل في الأمانة فيما يخص:","options":["وسيلة المهنة","حقيقة المهنة","المعيار الشكلي للمهنة","التصرف في المهنة"],"correctIndex":3,"explanation":"نص الكتاب (ص18): ثانياً: ما يخص التصرف في المهنة: بالحفاظ على مصالح المهنة الحقيقية لا مصلحته الشخصية... وأن يحافظ على المال العام للشركة أو المؤسسة.","order_num":21},{"id":"SP_P21","num":21,"section":"practice","section_label":"الاختبار التجريبي الجديد (س21)","unit_num":5,"priority":4,"unit":"الوحدة الخامسة: خلق الأمانة والعفاف والعدل (الأولوية 4 🔥)","topic":"مظاهر الالتزام بالأمانة","question":"نصت المادة (65) من نظام العمل على وجوب عناية العامل بالآلات والخامات، وأنه بالنسبة للمواد غير المستهلكة يجب عليه:","options":["توزيعها على زملائه في العمل","إعادتها إلى صاحب العمل لأنها أمانة في عهدته","أخذها مكافأةً لمهارته الفنية في التوفير","بيعها لحسابه الشخصي"],"correctIndex":1,"explanation":"نص الكتاب (ص19): المادة (65) من نظام العمل: يجب على العامل أن يعيد إلى صاحب العمل المواد غير المستهلكة؛ لأنها سلمت له على سبيل الأمانة.","order_num":22},{"id":"SP_P22","num":22,"section":"practice","section_label":"الاختبار التجريبي الجديد (س22)","unit_num":5,"priority":4,"unit":"الوحدة الخامسة: خلق الأمانة والعفاف والعدل (الأولوية 4 🔥)","topic":"أقسام العفة عند الماوردي","question":"قسّم الإمام الماوردي (العفة) إلى عفة عن المحارم وعفة عن المآثم، وجعل من فرعَي (العفة عن المآثم):","options":["الكف عن المجاهرة بالظلم وزجر النفس عن الإسرار بخيانة","كف اللسان عن الأعراض","ترك السؤال من الناس عند الحاجة","ضبط الفرج عن الحرام"],"correctIndex":0,"explanation":"نص الكتاب (ص19): ذكر الماوردي: وأما العفة عن المآثم فنوعان: أحدهما الكف عن المجاهرة بالظلم، والثاني زجر النفس عن الإسرار بخيانة.","order_num":23},{"id":"SP_P23","num":23,"section":"practice","section_label":"الاختبار التجريبي الجديد (س23)","unit_num":5,"priority":4,"unit":"الوحدة الخامسة: خلق الأمانة والعفاف والعدل (الأولوية 4 🔥)","topic":"العفاف وأثره في الوظيفة","question":"القائل: «لئن عشت إن شاء الله لأسيرن في الرعية حولاً فإني أعلم أن للناس حوائج تُقطع دوني...» هو:","options":["علي بن أبي طالب رضي الله عنه","عمر بن الخطاب رضي الله عنه","عثمان بن عفان رضي الله عنه","أبو بكر الصديق رضي الله عنه"],"correctIndex":1,"explanation":"نص الكتاب (ص20): وفي هذا يقول عمر رضي الله عنه: لئن عشت إن شاء الله لأسيرن في الرعية حولاً فإني أعلم أن للناس حوائج تقطع دوني أما عمالهم فلا يرفعونها وأما هم فلا يصلون إلي.","order_num":24},{"id":"SP_P24","num":24,"section":"practice","section_label":"الاختبار التجريبي الجديد (س24)","unit_num":5,"priority":4,"unit":"الوحدة الخامسة: خلق الأمانة والعفاف والعدل (الأولوية 4 🔥)","topic":"مواد العدل في نظام العمل","question":"المادة من نظام العمل التي تجيز للعامل المفصول بغير سبب مشروع أن يطلب إعادته إلى العمل هي المادة:","options":["الخامسة والستون (65)","الثامنة والسبعون (78)","الستون (60)","الثالثة والستون (63)"],"correctIndex":1,"explanation":"نص الكتاب (ص22): المادة الثامنة والسبعون (78) من نظام العمل: يجوز للعامل الذي يفصل من عمله بغير سبب مشروع أن يطلب إعادته إلى العمل.","order_num":25},{"id":"SP_R17","num":57,"section":"recall","section_label":"استرجاع نشط ومقارنات (س17)","unit_num":5,"priority":4,"unit":"الوحدة الخامسة: خلق الأمانة والعفاف والعدل (الأولوية 4 🔥)","topic":"الأمانة في اللغة عند ابن فارس","question":"ما الأصلان اللغويان المتقاربان لكلمة (الأمانة) عند ابن فارس؟","options":["كمال الشيء وامتلاؤه، والإسراع إليه","الكف عن القبيح، وقلة الشيء","سكون القلب (ضد الخيانة)، والتصديق","الحذق بالخدمة، والإحكام"],"correctIndex":2,"explanation":"نص الكتاب (ص18): قال ابن فارس: الهمزة والميم والنون أصلان متقاربان: أحدهما الأمانة ضد الخيانة ومعناها سكون القلب، والآخر التصديق.","order_num":26},{"id":"SP_R18","num":58,"section":"recall","section_label":"استرجاع نشط ومقارنات (س18)","unit_num":5,"priority":4,"unit":"الوحدة الخامسة: خلق الأمانة والعفاف والعدل (الأولوية 4 🔥)","topic":"أوجه الأمانة الثلاثة عند ابن الجوزي","question":"ما الأوجه الثلاثة لمعنى (الأمانة) في القرآن الكريم كما ذكرها ابن الجوزي؟","options":["الدين، والنفس، والمال","القول، والفعل، والنية","الفرائض، والوديعة، والعفة","الصدق، والعدل، والإحسان"],"correctIndex":2,"explanation":"نص الكتاب (ص18): ذكر ابن الجوزي أن الأمانة في القرآن على ثلاثة أوجه: أحدها الفرائض، الثاني الوديعة، الثالث العفة.","order_num":27},{"id":"SP_R19","num":59,"section":"recall","section_label":"استرجاع نشط ومقارنات (س19)","unit_num":5,"priority":4,"unit":"الوحدة الخامسة: خلق الأمانة والعفاف والعدل (الأولوية 4 🔥)","topic":"أمور الأمانة الثلاثة في المهنة","question":"ما الأمور الثلاثة التي تتضمنها الأمانة في أداء المهنة؟","options":["المهارات الفنية، والنشاط الميداني، والتكامل الشخصي","أمانة الرئيس، وأمانة المرؤوس، وأمانة المستفيد","ما يخص حقيقة المهنة (حفظ السر)، وما يخص التصرف في المهنة (المال العام)، وما يخص وسيلة المهنة (مشروعيتها)","الأمانة قبل التعاقد، والأمانة أثناء التجربة، والأمانة بعد التقاعد فقط"],"correctIndex":2,"explanation":"نص الكتاب (ص18): تتضمن الأمانة في أداء المهنة أموراً ثلاثة: ما يخص حقيقة المهنة، وما يخص التصرف في المهنة، وما يخص وسيلة المهنة (فالغاية لا تبرر الوسيلة).","order_num":28},{"id":"SP_R20","num":60,"section":"recall","section_label":"استرجاع نشط ومقارنات (س20)","unit_num":5,"priority":4,"unit":"الوحدة الخامسة: خلق الأمانة والعفاف والعدل (الأولوية 4 🔥)","topic":"التعفف وهدايا العمال","question":"ما تعريف (التعفف) اصطلاحاً؟ وما حكم قبول الموظف لهدايا وإكراميات المراجعين مع الدليل؟","options":["الزهد في المباحات؛ وقبول هدايا المراجعين مباح إذا كان بعد إنجاز المعاملة","الكف عن الحرام والسؤال من الناس؛ وقبول هدايا العمل محرم لأنه غلول لحديث (هدايا العمال غلول)","ترك التجارة؛ وتُعدّ هدايا المراجعين من الشفاعة الحسنة الجائزة","الاكتفاء بنصف الأجر؛ وقبول الإكراميات مكروه كراهة تنزيه فقط"],"correctIndex":1,"explanation":"نص الكتاب (ص19–20): التعفف اصطلاحاً: الكف عن الحرام والسؤال من الناس؛ ويحرم قبول الهدايا والإكراميات بسبب الوظيفة لحديث (هدايا العمال غلول) وحديث ابن اللتبية.","order_num":29},{"id":"SP_R21","num":61,"section":"recall","section_label":"استرجاع نشط ومقارنات (س21)","unit_num":5,"priority":4,"unit":"الوحدة الخامسة: خلق الأمانة والعفاف والعدل (الأولوية 4 🔥)","topic":"تقسيم الماوردي للعفة","question":"كيف قسّم الإمام الماوردي (العفة) بفرعيها؟","options":["عفة قلبية (النية والإخلاص)، وعفة بدنية (الصوم والحج)","عفة واجبة على القضاة، وعفة مستحبة لعامة العمال","عفة عن المحارم (ضبط الفرج + كف اللسان عن الأعراض)، وعفة عن المآثم (الكف عن المجاهرة بالظلم + زجر النفس عن الإسرار بخيانة)","عفة مالية (ترك الربا والسرقة)، وعفة إدارية (الالتزام بالدوام)"],"correctIndex":2,"explanation":"نص الكتاب (ص19): ذكر الماوردي أن العفة نوعان: العفة عن المحارم (ضبط الفرج، وكف اللسان عن الأعراض)، والعفة عن المآثم (الكف عن المجاهرة بالظلم، وزجر النفس عن الإسرار بخيانة).","order_num":30},{"id":"SP_R22","num":62,"section":"recall","section_label":"استرجاع نشط ومقارنات (س22)","unit_num":5,"priority":4,"unit":"الوحدة الخامسة: خلق الأمانة والعفاف والعدل (الأولوية 4 🔥)","topic":"وسائل إلزام الموظفين بالتعفف","question":"ما الوسائل الأربع لإلزام الموظفين بالتعفف في أداء وظائفهم؟","options":["التخطيط، والتنظيم، والتوجيه، وتفويض السلطة","بث التوعية الشرعية، وسن الأنظمة واللوائح المالية الرادعة، والتقارير الدورية عن المنصرفات، والرقابة والزيارات الميدانية","المعيار الشكلي، والمعيار الموضوعي، والعقوبة التعزيرية، والتشهير","رفع الرواتب سنوياً، وتقليل ساعات العمل، ومنح الإجازات، وإلغاء المحاسبة"],"correctIndex":1,"explanation":"نص الكتاب (ص20): وسائل إلزام الموظفين بالتعفف أربع: بث التوعية الشرعية، سن الأنظمة واللوائح الضابطة لانسياب الأموال، التقارير الدورية عن المنصرفات المالية، والرقابة والزيارات الميدانية.","order_num":31},{"id":"SP_R23","num":63,"section":"recall","section_label":"استرجاع نشط ومقارنات (س23)","unit_num":5,"priority":4,"unit":"الوحدة الخامسة: خلق الأمانة والعفاف والعدل (الأولوية 4 🔥)","topic":"العدل وجوانبه الأربعة في الوظيفة","question":"ما تعريف (العدل) لغةً واصطلاحاً، وما جوانبه الأربعة في الوظيفة؟","options":["لغةً: التساوي والمماثلة، واصطلاحاً: المساواة المطلقة في الأجور دون نظر للكفاءة؛ وجوانبه تقتصر على القضاء","لغةً: التسوية، واصطلاحاً: وضع كل شيء في موضعه اللائق به بلا زيادة ولا نقصان؛ وجوانبه: عدل الرئيس، وعدل المرؤوسين مع رئيسهم، وبينهم، ومع المستفيدين","لغةً: الإحكام، واصطلاحاً: مطابقة القول للواقع؛ وجوانبه أربعة في البيع والشراء","لغةً: الظهير، واصطلاحاً: التعاون على البر والتقوى بين الإدارات الأربع"],"correctIndex":1,"explanation":"نص الكتاب (ص21–22): العدل لغة: التسوية؛ واصطلاحاً: وضع كل شيء في موضعه اللائق به من غير زيادة ولا نقصان؛ وله في الوظيفة أربعة جوانب.","order_num":32},{"id":"SP_P1","num":1,"section":"practice","section_label":"الاختبار التجريبي الجديد (س1)","unit_num":1,"priority":5,"unit":"الوحدة الأولى: مفهوم الأخلاق ومكانتها (الأولوية 5)","topic":"فضائل الخلق الحسن","question":"قوله ﷺ: (البر حسن الخلق) الذي رواه النواس بن سمعان رضي الله عنه يدل على أن الخلق الحسن:","options":["هو الطبع الغريزي الذي فُطر عليه الإنسان","يدرك به المسلم درجة الصائم القائم","يحصل به جوامع الخيرات والبركات","يجعل المسلم من خيار الناس مطلقاً"],"correctIndex":2,"explanation":"نص الكتاب (ص3): الخلق الحسن يحصل به جوامع الخيرات والبركات؛ روى النواس بن سمعان رضي الله عنه عن النبي ﷺ قوله: (البر حسن الخلق).","order_num":33},{"id":"SP_P2","num":2,"section":"practice","section_label":"الاختبار التجريبي الجديد (س2)","unit_num":1,"priority":5,"unit":"الوحدة الأولى: مفهوم الأخلاق ومكانتها (الأولوية 5)","topic":"ارتباط الأخلاق بالعقيدة","question":"في آيات (عباد الرحمن) بسورة الفرقان دلالة قرآنية في الكتاب على ارتباط الأخلاق بـ:","options":["الأعراف والتقاليد الاجتماعية","العقيدة وتكامل الإيمان","النظم الاقتصادية والتجارية","العبادات المالية كالزكاة فقط"],"correctIndex":1,"explanation":"نص الكتاب (ص3): ارتباط الأخلاق بالعقيدة — ففي القرآن الكريم أدلة على أن تكامل الإيمان يظهر على الشخص بالفضائل، ومنها آيات عباد الرحمن في سورة الفرقان (63–68).","order_num":34},{"id":"SP_R1","num":41,"section":"recall","section_label":"استرجاع نشط ومقارنات (س1)","unit_num":1,"priority":5,"unit":"الوحدة الأولى: مفهوم الأخلاق ومكانتها (الأولوية 5)","topic":"مفهوم الأخلاق والفرق بين الخَلْق والخُلُق","question":"ما الفرق بين (الخَلْق) بالفتح و(الخُلُق) بالضم في اللغة؟","options":["الخَلْق: الطبع المتكلف، والخُلُق: الطبع الغريزي","الخَلْق: السجايا المدركة بالبصيرة، والخُلُق: الصور المدركة بالبصر","الخَلْق يختص بالأفعال المكتسبة، والخُلُق يختص بالأعضاء الظاهرة","الخَلْق: الهيئات والأشكال والصور المدركة بالبصر، والخُلُق: القوى والسجايا المدركة بالبصيرة"],"correctIndex":3,"explanation":"نص الكتاب (ص2): خص الخَلْق بالهيئات والأشكال والصور المدركة بالبصر، وخص الخُلُق بالقوى والسجايا المدركة بالبصيرة.","order_num":35},{"id":"SP_R2","num":42,"section":"recall","section_label":"استرجاع نشط ومقارنات (س2)","unit_num":1,"priority":5,"unit":"الوحدة الأولى: مفهوم الأخلاق ومكانتها (الأولوية 5)","topic":"تفسير القرطبي للخلق والخيم","question":"ما الفرق بين (الخُلُق) و(الخِيم) بالكسر عند الإمام القرطبي؟","options":["الخُلُق للصفات الحميدة فقط، والخِيم للصفات الذميمة فقط","الخُلُق يختص بالعبادات، والخِيم يختص بالمعاملات المالية","الخُلُق هو الطبع الغريزي الفطري، والخِيم هو الطبع المتكلف المكتسب","الخُلُق هو الطبع المتكلف الذي يأخذ الإنسان به نفسه، والخِيم هو الطبع الغريزي الذي طُبع عليه"],"correctIndex":3,"explanation":"نص الكتاب (ص2): قال القرطبي: فيكون الخُلُق الطبع المتكلف، والخِيم (بالكسر) الطبع الغريزي.","order_num":36},{"id":"SP_R3","num":43,"section":"recall","section_label":"استرجاع نشط ومقارنات (س3)","unit_num":1,"priority":5,"unit":"الوحدة الأولى: مفهوم الأخلاق ومكانتها (الأولوية 5)","topic":"تعريف الغزالي للخلق","question":"ما تعريف (الخلق) اصطلاحاً عند الإمام الغزالي؟","options":["تكلف الأفعال الحسنة بمشقة وتفكير طويل عند كل موقف","هيئة في النفس راسخة عنها تصدر الأفعال بسهولة ويسر من غير حاجة إلى فكر وروية","مجموعة من المعارف والمهارات والخبرة تمارس في إطار محدد في العمل الميداني","القول بما يطابق الواقع من غير زيادة ولا نقصان"],"correctIndex":1,"explanation":"نص الكتاب (ص2): تعريف الإمام الغزالي: الخلق عبارة عن هيئة في النفس راسخة عنها تصدر الأفعال بسهولة ويسر من غير حاجة إلى فكر وروية.","order_num":37},{"id":"SP_R4","num":44,"section":"recall","section_label":"استرجاع نشط ومقارنات (س4)","unit_num":1,"priority":5,"unit":"الوحدة الأولى: مفهوم الأخلاق ومكانتها (الأولوية 5)","topic":"آثار الأخلاق الحسنة","question":"ما الآثار الأربعة للأخلاق الحسنة على الفرد والمجتمع كما وردت في الكتاب؟","options":["كمال الإيمان، وثقل الميزان، وقرب المجلس من النبي ﷺ، ودرجة الصائم القائم","كسب رضا الله، ونشر المودة في المجتمع، وإنجاز الأعمال وزيادة الإنتاج، ومكافحة الجرائم والانحرافات","التخطيط، والتنظيم، والتوجيه، والرقابة","تأهيل الشباب، والقروض الحسنة، وتوزيع الثروات، ومنع الاحتكار"],"correctIndex":1,"explanation":"نص الكتاب (ص3): آثار الأخلاق الحسنة على الفرد والمجتمع أربعة: كسب المرء رضا الله، نشر المودة في المجتمع، إنجاز الأعمال وزيادة الإنتاج، والمساعدة في مكافحة الجرائم والانحرافات.","order_num":38},{"id":"SP_R5","num":45,"section":"recall","section_label":"استرجاع نشط ومقارنات (س5)","unit_num":1,"priority":5,"unit":"الوحدة الأولى: مفهوم الأخلاق ومكانتها (الأولوية 5)","topic":"ارتباط الأخلاق بالعبادات الكبرى","question":"ما التوزيع الصحيح للأهداف الأخلاقية للعبادات الأربع (الصلاة، الزكاة، الصيام، الحج)؟","options":["الصلاة للوازع الذاتي، والزكاة لنزع الحقد والشح، والصيام للكف عن الشهوات والتقوى، والحج للترفع عن زخارف الحياة","جميع العبادات الأربع لها هدف واحد فقط وهو الترفع عن زخارف الدنيا","الصلاة لنزع الشح، والزكاة للكف عن الشهوات، والصيام للترفع عن الزخارف، والحج للوازع الذاتي","الصلاة للتكافل المالي، والزكاة لضبط الوقت، والصيام للإيثار بالسفر، والحج لترك قول الزور"],"correctIndex":0,"explanation":"نص الكتاب (ص4): الصلاة لتكوين الوازع الذاتي وتطهير النفس، والزكاة تنتزع الحقد والشح وتزرع الإيثار، والصيام للكف عن الشهوات وبلوغ التقوى، والحج للترفع عن زخارف الحياة وترفها.","order_num":39},{"id":"SP_P25","num":25,"section":"practice","section_label":"الاختبار التجريبي الجديد (س25)","unit_num":6,"priority":6,"unit":"الوحدة السادسة: خلق حسن التعامل والتعاون والمبادرة (الأولوية 6)","topic":"صور حسن المعاملة","question":"قصة سقي موسى عليه السلام للمرأتين ﴿فَسَقَىٰ لَهُمَا ثُمَّ تَوَلَّىٰ إِلَى الظِّلِّ﴾ أوردها الكتاب شاهداً على إحدى صور حسن المعاملة وهي:","options":["التغاضي عن أخطاء الزملاء غير المقصودة","تنفيذ توجيهات الرؤساء في العمل","عدم إحراج الآخرين أو إهانتهم","الاهتمام بأمور الآخرين وتقديم الخدمة لهم"],"correctIndex":3,"explanation":"نص الكتاب (ص23): صور حسن المعاملة: 1- الاهتمام بأمور الآخرين وتقديم الخدمة لهم؛ كما في قصة سقي موسى عليه السلام للمرأتين.","order_num":40},{"id":"SP_P26","num":26,"section":"practice","section_label":"الاختبار التجريبي الجديد (س26)","unit_num":6,"priority":6,"unit":"الوحدة السادسة: خلق حسن التعامل والتعاون والمبادرة (الأولوية 6)","topic":"دوائر حسن معاملة الموظف","question":"في دوائر حسن تعامل الموظف، الفئة التي وصفها الكتاب بأنها (معيار نجاح المؤسسة) ويجب معها إتقان (فن الاحتواء) هم:","options":["الرؤساء والمدراء","المراجعون","الزملاء","المرؤوسون"],"correctIndex":1,"explanation":"نص الكتاب (ص23): والمراجعون هم معيار نجاح المؤسسة، فانطباعهم عن المؤسسة يعكس رأيهم في تعامل موظفيها... فمن حسن تعامل الموظف معهم أن يتقن فن الاحتواء.","order_num":41},{"id":"SP_P27","num":27,"section":"practice","section_label":"الاختبار التجريبي الجديد (س27)","unit_num":6,"priority":6,"unit":"الوحدة السادسة: خلق حسن التعامل والتعاون والمبادرة (الأولوية 6)","topic":"مفهوم التعاون ومنزلته","question":"ورد ذكر (التعاون) في القرآن الكريم:","options":["إحدى عشرة (11) مرة","خمساً وعشرين (25) مرة","سبع (7) مرات","مائة وخمسين (150) مرة"],"correctIndex":0,"explanation":"نص الكتاب (ص24): ورد ذكر التعاون في القرآن إحدى عشرة مرة فهو أمر إلهي تتحقق به كل الأعمال.","order_num":42},{"id":"SP_P28","num":28,"section":"practice","section_label":"الاختبار التجريبي الجديد (س28)","unit_num":6,"priority":6,"unit":"الوحدة السادسة: خلق حسن التعامل والتعاون والمبادرة (الأولوية 6)","topic":"صور المبادرة والتجربة اليابانية","question":"في التجربة اليابانية في اتخاذ القرار والمبادرة، تبلغ نسبة الأفراد المتأثرين بالقرار الذين يتم إشراكهم في اتخاذه ما بين:","options":["60% إلى 80%","20% إلى 40%","90% إلى 100%","10% إلى 30%"],"correctIndex":0,"explanation":"نص الكتاب (ص26): في منظمة يابانية يتم إشراك كل الذين سيتأثرون بهذا القرار في اتخاذه وهذا يعني أن ما بين 60% إلى 80% من الأفراد سيشاركون في اتخاذ القرار.","order_num":43},{"id":"SP_R24","num":64,"section":"recall","section_label":"استرجاع نشط ومقارنات (س24)","unit_num":6,"priority":6,"unit":"الوحدة السادسة: خلق حسن التعامل والتعاون والمبادرة (الأولوية 6)","topic":"الجامع لأنواع حسن المعاملة","question":"ما الضابط الجامع لجميع أنواع (حسن المعاملة) كما نص عليه الكتاب والحديث النبوي؟","options":["أن يقدم مصلحة الرؤساء على مصلحة المراجعين","أن يعامل الإنسان الآخرين بما يحب أن يعاملوه به","أن يقتصر في التعامل على المعاملات الرسمية المكتوبة","أن يجامل الناس على حساب الحق والنظام"],"correctIndex":1,"explanation":"نص الكتاب (ص23): والذي يجمع أنواع حسن المعاملة هو أن يعامل الإنسان الآخرين بما يحب أن يعاملوه به؛ لحديث (وليأتِ إلى الناس الذي يحب أن يؤتى إليه).","order_num":44},{"id":"SP_R25","num":65,"section":"recall","section_label":"استرجاع نشط ومقارنات (س25)","unit_num":6,"priority":6,"unit":"الوحدة السادسة: خلق حسن التعامل والتعاون والمبادرة (الأولوية 6)","topic":"تعريف التعاون وفوائده المهنية","question":"ما معنى (التعاون) لغةً، وما فوائده الثلاث في البيئة المهنية؟","options":["لغةً: الإسراع إلى الشيء؛ وفوائده: سرعة الفصل، وتقليل العمالة، ومركزية القرار","لغةً: سكون القلب؛ وفوائده: كتمان الأسرار، وحفظ العهدة، والالتزام بالدوام","لغةً: التساوي والمماثلة؛ وفوائده: توحيد الرواتب، وإلغاء التخصصات، ومنع المنافسة","لغةً: العون هو الظهير؛ وفوائده: تحقيق السعادة وتضييق الاختلاف، وخفض الصراع غير المنتج، وتبادل المعلومات"],"correctIndex":3,"explanation":"نص الكتاب (ص24–25): التعاون لغة: العون هو الظهير؛ وفوائده في البيئة المهنية ثلاث: تحقيق السعادة وتضييق الاختلاف، خفض المنافسة والصراع غير المنتج، وتبادل المعلومات.","order_num":45},{"id":"SP_R26","num":66,"section":"recall","section_label":"استرجاع نشط ومقارنات (س26)","unit_num":6,"priority":6,"unit":"الوحدة السادسة: خلق حسن التعامل والتعاون والمبادرة (الأولوية 6)","topic":"المبادرة لغة واصطلاحاً","question":"ما المعنيان اللغويان لـ (المبادرة) وما تعريفها الاصطلاحي في الكتاب؟","options":["لغةً: الأجر والاحتساب؛ واصطلاحاً: الأمر بالمعروف إذا ظهر تركه","لغةً: الإحكام؛ واصطلاحاً: الأداء المتكامل من إنسان محترف في أي مجال عملي","لغةً: كمال الشيء وامتلاؤه والإسراع إليه؛ واصطلاحاً: اقتراح الأفكار المقبولة والمبادرة بعملها قبل الآخرين","لغةً: الحذق بالخدمة؛ واصطلاحاً: تنفيذ الأوامر المكتوبة بعد صدور التكليف الرسمي فقط"],"correctIndex":2,"explanation":"نص الكتاب (ص25): المبادرة لغة: (ب د ر) كمال الشيء وامتلاؤه، والإسراع إلى الشيء؛ واصطلاحاً: اقتراح الأفكار المقبولة والمبادرة بعملها قبل الآخرين.","order_num":46},{"id":"SP_P29","num":29,"section":"practice","section_label":"الاختبار التجريبي الجديد (س29)","unit_num":7,"priority":7,"unit":"الوحدة السابعة: الكفاءة والإتقان (الأولوية 7)","topic":"منزلة الكفاءة في الإسلام","question":"القائل في معرض حديثه عن كفاءات الأمة: «إن أقرأ الأمة أُبيّ بن كعب، وأقضاهم علي، وأفرضهم زيد... ونحويهم سيبويه وفارسهم خالد» هو الإمام:","options":["ابن أبي أصيبعة رحمه الله","الخطيب البغدادي رحمه الله","الذهبي رحمه الله","ابن عبد البر رحمه الله"],"correctIndex":2,"explanation":"نص الكتاب (ص27): يقول الإمام الذهبي في معرض حديثه عن كفاءات هذه الأمة: إن أقرأ الأمة أبي بن كعب وأقضاهم علي وأفرضهم زيد...","order_num":47},{"id":"SP_P30","num":30,"section":"practice","section_label":"الاختبار التجريبي الجديد (س30)","unit_num":7,"priority":7,"unit":"الوحدة السابعة: الكفاءة والإتقان (الأولوية 7)","topic":"الكفاءة في نظام الخدمة المدنية","question":"نصت المادة الأولى من نظام الخدمة المدنية في مجال الكفاءة على أن الأساس في اختيار الموظفين لشغل الوظيفة العامة هو:","options":["الجدارة","الأقدمية فقط","التزكية الشخصية","التفرغ الكامل"],"correctIndex":0,"explanation":"نص الكتاب (ص28): نص نظام الخدمة المدنية في مادته الأولى على الكفاءة فجاء فيه: (الجدارة هي الأساس في اختيار الموظفين لشغل الوظيفة العامة).","order_num":48},{"id":"SP_R27","num":67,"section":"recall","section_label":"استرجاع نشط ومقارنات (س27)","unit_num":7,"priority":7,"unit":"الوحدة السابعة: الكفاءة والإتقان (الأولوية 7)","topic":"المقارنة بين الكفاءة والإتقان","question":"ما الفرق الدقيق لغةً واصطلاحاً بين (الكفاءة) و(الإتقان)؟","options":["الكفاءة لغةً الإحكام واصطلاحاً الأداء المتكامل؛ أما الإتقان فلغةً التساوي والمماثلة","الكفاءة لغةً التساوي والمماثلة واصطلاحاً معارف ومهارات وسلوكيات في العمل الميداني؛ أما الإتقان فلغةً الإحكام واصطلاحاً الأداء المتكامل من محترف","هما مترادفان لغةً واصطلاحاً دون أي فرق في الكتاب","الكفاءة تختص بالأعمال اليدوية فقط، والإتقان يختص بالأعمال الإدارية فقط"],"correctIndex":1,"explanation":"نص الكتاب (ص27–28): الكفاءة لغة: التساوي والمماثلة، واصطلاحاً: مجموعة المعارف والمهارات والخبرة والسلوكيات في العمل الميداني؛ والإتقان لغة: الإحكام، واصطلاحاً: الأداء المتكامل من إنسان محترف.","order_num":49},{"id":"SP_R28","num":68,"section":"recall","section_label":"استرجاع نشط ومقارنات (س28)","unit_num":7,"priority":7,"unit":"الوحدة السابعة: الكفاءة والإتقان (الأولوية 7)","topic":"عناصر الكفاءة وعدم تولية أبي ذر","question":"ما العناصر الأساسية الثلاثة للكفاءة؟ ولماذا لم يولِّ النبي ﷺ أبا ذر الغفاري؟","options":["الصدق، والعفاف، والزهد؛ ولم يولِّ أبا ذر لعدم هجرته مبكراً","التخطيط، والتنظيم، والرقابة؛ ولم يولِّ أبا ذر لكبر سنه","المهارات والمعارف، والنشاط الميداني، والتكامل الشخصي؛ ولم يولِّ أبا ذر لأنه لم يستكمل شرط (القوة) مع الأمانة","الفصاحة، والنسب، والمال؛ ولم يولِّ أبا ذر لانشغاله بالتعليم"],"correctIndex":2,"explanation":"نص الكتاب (ص27): عناصر الكفاءة: المهارات والمعارف والخبرات، النشاط العملي الميداني، التكامل في الشخصية؛ ولم يولِّ أبا ذر كونه لم يستكمل شرطي الإمارة (الأمانة والقوة).","order_num":50},{"id":"SP_R29","num":69,"section":"recall","section_label":"استرجاع نشط ومقارنات (س29)","unit_num":7,"priority":7,"unit":"الوحدة السابعة: الكفاءة والإتقان (الأولوية 7)","topic":"أسباب ضعف الإتقان الأربعة","question":"ما الأسباب الأربعة لضعف الإتقان في العمل كما حصرها الكتاب؟","options":["السرقة، والرشوة، والغش، والوساطة السيئة","ضعف تعظيم الله ومراقبته، وإهمال المرجعية في العمل، وعدم النظر لقيمة العمل وأهميته، والجهل بمتطلباته ومستلزماته","ضعف الحس الوطني، وغياب القدوة، وفقدان التعاون، وعدم تطبيق العقوبات","كثرة المراجعين، وطول ساعات الدوام، وقلة الإجازات، وتعدد اللوائح"],"correctIndex":1,"explanation":"نص الكتاب (ص29): أسباب ضعف الإتقان أربعة: ضعف تعظيم الله ومراقبته، إهمال المرجعية في العمل، عدم النظر إلى قيمة العمل وأهميته، والجهل بمتطلبات العمل ومستلزماته.","order_num":51},{"id":"SP_P11","num":11,"section":"practice","section_label":"الاختبار التجريبي الجديد (س11)","unit_num":4,"priority":8,"unit":"الوحدة الرابعة: خلق الإخلاص والصدق (الأولوية 8)","topic":"عناصر دراسة أخلاقيات المهنة","question":"بسبب اتباع نظام المكننة (الآلة) ودخول الآليات الخطرة والهجرة للعمل، ازدادت حاجة (العامل) إلى خلق:","options":["الحزم والمحاسبة والرقابة","الرحمة والإحسان والرعاية","الإتقان والنصح واللياقة","التعاون والعلم وحسن السمعة"],"correctIndex":1,"explanation":"نص الكتاب (ص13): أما العامل فقد ازدادت حاجته إلى خلق الرحمة والإحسان والرعاية بعد أن استغني عن الأيدي البشرية باتباع نظام المكننة الآلة ودخول الآليات الخطرة.","order_num":52},{"id":"SP_P12","num":12,"section":"practice","section_label":"الاختبار التجريبي الجديد (س12)","unit_num":4,"priority":8,"unit":"الوحدة الرابعة: خلق الإخلاص والصدق (الأولوية 8)","topic":"الأخلاقيات والقدرات الإبداعية","question":"كشفت دراسة علمية أوردها الكتاب أن المرتفعين في (الأداء الإبداعي) يحصلون على درجات مرتفعة في أخلاقيات منها:","options":["الإنجاز والاستقلال والصدق والاعتراف","التقليد والالتزام الشكلي فقط","المنافسة الفردية وتعظيم الربح","المجاملة والمرونة الإدارية فقط"],"correctIndex":0,"explanation":"نص الكتاب (ص13): تبين أن المرتفعين في الأداء الإبداعي يحصلون على درجات مرتفعة على عدد من الأخلاقيات مثل: الإنجاز والاستقلال والصدق والاعتراف.","order_num":53},{"id":"SP_P13","num":13,"section":"practice","section_label":"الاختبار التجريبي الجديد (س13)","unit_num":4,"priority":8,"unit":"الوحدة الرابعة: خلق الإخلاص والصدق (الأولوية 8)","topic":"مفهوم الإخلاص ومنزلته","question":"القائل في تفسير قوله تعالى ﴿أَمَرَ أَلَّا تَعْبُدُوا إِلَّا إِيَّاهُ﴾: «أُسس الدين على الإخلاص لله وحده لا شريك له» هو:","options":["أبو حامد الغزالي رحمه الله","أبو العالية رحمه الله","الفضيل بن عياض رحمه الله","المناوي رحمه الله"],"correctIndex":1,"explanation":"نص الكتاب (ص14): قال أبو العالية رحمه الله في قوله تعالى (إن الحكم إلا لله أمر ألا تعبدوا إلا إياه): أسس الدين على الإخلاص لله وحده لا شريك له.","order_num":54},{"id":"SP_P14","num":14,"section":"practice","section_label":"الاختبار التجريبي الجديد (س14)","unit_num":4,"priority":8,"unit":"الوحدة الرابعة: خلق الإخلاص والصدق (الأولوية 8)","topic":"مفهوم الإخلاص ومنزلته","question":"القائل: «الظاهر عنوان الباطن ومن طابت سريرته طابت علانيته، العمل بالإخلاص القلبي... أشرق ضياءً على الجوارح» هو:","options":["الراغب الأصفهاني رحمه الله","المناوي رحمه الله","ابن خلدون رحمه الله","الخطيب البغدادي رحمه الله"],"correctIndex":1,"explanation":"نص الكتاب (ص15): وقال المناوي رحمه الله: الظاهر عنوان الباطن ومن طابت سريرته طابت علانيته، العمل بالإخلاص القلبي الذي هو شرط القبول أشرق ضياءً على الجوارح الظاهرة.","order_num":55},{"id":"SP_P15","num":15,"section":"practice","section_label":"الاختبار التجريبي الجديد (س15)","unit_num":4,"priority":8,"unit":"الوحدة الرابعة: خلق الإخلاص والصدق (الأولوية 8)","topic":"مجالات الإخلاص في المهن","question":"في مجالات الإخلاص المهنية، المهني الذي يطلع على أسرار المرضى وطبيعة مرضهم فيجب أن يستشعر اطلاع الله عليه هو:","options":["الطبيب","التاجر القنوع","الجندي","المعلم"],"correctIndex":0,"explanation":"نص الكتاب (ص15): والطبيب تقع عليه مسؤولية كبيرة في مجاله؛ فهو يطلع على أسرار المرضى وطبيعة مرض كل منهم ولذا يجب أن يراقب تصرفاته ويستشعر اطلاع الله عليه.","order_num":56},{"id":"SP_P16","num":16,"section":"practice","section_label":"الاختبار التجريبي الجديد (س16)","unit_num":4,"priority":8,"unit":"الوحدة الرابعة: خلق الإخلاص والصدق (الأولوية 8)","topic":"مفهوم الصدق ومنزلته","question":"وردت كلمة (الصدق) واشتقاقاتها في القرآن الكريم في نحو:","options":["مائة وخمسين (150) موضعاً","سبعين (70) موضعاً","إحدى عشرة (11) مرة","أربعين (40) موضعاً"],"correctIndex":0,"explanation":"نص الكتاب (ص16): وردت كلمة الصدق واشتقاقاتها في القرآن الكريم في نحو (150) موضعاً: أمراً به ونهياً عن ضده وبياناً لعظيم منزلة أهله.","order_num":57},{"id":"SP_P17","num":17,"section":"practice","section_label":"الاختبار التجريبي الجديد (س17)","unit_num":4,"priority":8,"unit":"الوحدة الرابعة: خلق الإخلاص والصدق (الأولوية 8)","topic":"مفهوم الصدق ومنزلته","question":"القائل: «والصدق أحد أركان بقاء العالم وهو أصل المحمودات وركن النبوات ونتيجة التقوى ولولاه لبطلت أحكام الشرائع» هو:","options":["الراغب الأصفهاني","ابن القيم رحمه الله","الإمام الماوردي رحمه الله","ابن فارس رحمه الله"],"correctIndex":0,"explanation":"نص الكتاب (ص16): يقول الراغب الأصفهاني: والصدق أحد أركان بقاء العالم وهو أصل المحمودات وركن النبوات ونتيجة التقوى ولولاه لبطلت أحكام الشرائع.","order_num":58},{"id":"SP_P18","num":18,"section":"practice","section_label":"الاختبار التجريبي الجديد (س18)","unit_num":4,"priority":8,"unit":"الوحدة الرابعة: خلق الإخلاص والصدق (الأولوية 8)","topic":"بلوغ خلق الصدق","question":"شبّه ابن القيم رحمه الله (الصدق في الأعمال) وهو استواء الأفعال على الأمر والمتابعة بـ:","options":["استواء البنيان المرصوص","استواء الماء في الإناء","استواء الرأس على الجسد","استواء السنبلة على ساقها"],"correctIndex":2,"explanation":"نص الكتاب (ص17): قال ابن القيم: فالصدق في الأقوال كاستواء السنبلة على ساقها، والصدق في الأعمال: استواء الأفعال على الأمر والمتابعة كاستواء الرأس على الجسد.","order_num":59},{"id":"SP_R13","num":53,"section":"recall","section_label":"استرجاع نشط ومقارنات (س13)","unit_num":4,"priority":8,"unit":"الوحدة الرابعة: خلق الإخلاص والصدق (الأولوية 8)","topic":"عناصر دراسة أخلاقيات المهنة الأربعة","question":"ما العناصر الأربعة لدراسة أخلاقيات المهنة وما أبرز حاجة لكل عنصر منها في الكتاب؟","options":["الفرائض، والوديعة، والعفة، والعدل","التخطيط (المشروعية)، والتنظيم (تقسيم العمل)، والتوجيه (الشورى)، والرقابة (المتابعة)","المعلم، والطالب، والأسرة، والمجتمع المدرسي","العامل (الرحمة والرعاية)، وصاحب العمل (العامل الصادق الأمين المبادر)، والمستفيد (الإتقان والنصح واللياقة)، والمجتمع (التعاون والعلم وحسن السمعة)"],"correctIndex":3,"explanation":"نص الكتاب (ص13): عناصرها الأربعة: العامل (الرحمة والإحسان والرعاية)، صاحب العمل (الصادق الأمين المبادر)، المستفيد (الإتقان والنصح واللياقة)، والمجتمع (التعاون والعلم وحسن السمعة).","order_num":60},{"id":"SP_R14","num":54,"section":"recall","section_label":"استرجاع نشط ومقارنات (س14)","unit_num":4,"priority":8,"unit":"الوحدة الرابعة: خلق الإخلاص والصدق (الأولوية 8)","topic":"شرطا قبول العمل عند الفضيل بن عياض","question":"ما شرطا قبول العمل الصالح عند الفضيل بن عياض في تفسير قوله تعالى ﴿أَحْسَنُ عَمَلًا﴾؟","options":["أن يحقق منفعة مادية عاجلة لصاحبه","أن يكون خالصاً (لله عز وجل) وصواباً (على السنة)","أن يكون علنياً أمام الناس وموثقاً بالكتابة","أن يكون كثيراً في عدده وشاقاً على النفس"],"correctIndex":1,"explanation":"نص الكتاب (ص14): قال الفضيل بن عياض في (أحسن عملاً): أخلصه وأصوبه؛ فالخالص إذا كان لله عز وجل، والصواب إذا كان على السنة.","order_num":61},{"id":"SP_R15","num":55,"section":"recall","section_label":"استرجاع نشط ومقارنات (س15)","unit_num":4,"priority":8,"unit":"الوحدة الرابعة: خلق الإخلاص والصدق (الأولوية 8)","topic":"تعريف الصدق لغة واصطلاحاً","question":"ما تعريف (الصدق) لغةً واصطلاحاً؟ وكم مرة ورد في القرآن الكريم؟","options":["لغةً: التسوية؛ واصطلاحاً: وضع الشيء في موضعه؛ وورد في (90) موضعاً","لغةً: سكون القلب؛ واصطلاحاً: حفظ الودائع والتكاليف؛ وورد في (70) موضعاً","لغةً: الصفاء والنقاء؛ واصطلاحاً: إفراد الله بالقصد في الطاعة؛ وورد في (11) موضعاً","لغةً: قوة الشيء قولاً وغيره؛ واصطلاحاً: القول بما يطابق الواقع بلا زيادة ولا نقصان؛ وورد في نحو (150) موضعاً"],"correctIndex":3,"explanation":"نص الكتاب (ص15–16): الصدق لغة: قوة الشيء قولاً وغيره؛ واصطلاحاً: القول بما يطابق الواقع من غير زيادة ولا نقصان؛ وورد في القرآن في نحو (150) موضعاً.","order_num":62},{"id":"SP_R16","num":56,"section":"recall","section_label":"استرجاع نشط ومقارنات (س16)","unit_num":4,"priority":8,"unit":"الوحدة الرابعة: خلق الإخلاص والصدق (الأولوية 8)","topic":"أنواع الصدق الخمسة","question":"ما الأنواع الخمسة للصدق التي فصّلها الكتاب في الوحدة الرابعة؟","options":["الصدق في: التخطيط، والتنظيم، والتوجيه، والرقابة، والتقييم","صدق: النية، والعزيمة، واللسان، واليمين، والكتابة فقط","الصدق مع: الرؤساء، والزملاء، والمرؤوسين، والمراجعين، والمنافسين","الصدق في: الوعد، والقول (وهو الأصل)، ونقل الأفكار والآراء العلمية، وأداء الشهادة، والمعاملة"],"correctIndex":3,"explanation":"نص الكتاب (ص16): أنواع الصدق خمسة: الصدق في الوعد، الصدق في القول، الصدق في نقل الأفكار والآراء العلمية، الصدق في أداء الشهادة، والصدق في المعاملة.","order_num":63},{"id":"SP_P3","num":3,"section":"practice","section_label":"الاختبار التجريبي الجديد (س3)","unit_num":2,"priority":9,"unit":"الوحدة الثانية: مفهوم المهنة وأهميتها (الأولوية 9)","topic":"مكانة المهنة في بناء المجتمع","question":"الدعاء النبوي الذي يقرن فيه الرسول ﷺ بين صلاح الآخرة والدنيا في سياق أهمية المهنة هو:","options":["(اللهم إني أسألك الهدى والتقى والعفاف والغنى)","(اللهم بارك لأمتي في بكورها)","(اللهم اكفني بحلالك عن حرامك وأغنني بفضلك عمن سواك)","(اللهم أصلح لي ديني الذي هو عصمة أمري وأصلح لي دنياي التي فيها معاشي)"],"correctIndex":3,"explanation":"نص الكتاب (ص6): وفي السنة النبوية يقرن رسول الله ﷺ بين صلاح الآخرة والدنيا كما روى أبو هريرة: (اللهم أصلح لي ديني الذي هو عصمة أمري وأصلح لي دنياي التي فيها معاشي).","order_num":64},{"id":"SP_P4","num":4,"section":"practice","section_label":"الاختبار التجريبي الجديد (س4)","unit_num":2,"priority":9,"unit":"الوحدة الثانية: مفهوم المهنة وأهميتها (الأولوية 9)","topic":"عمل الأنبياء والتكسب","question":"ذكر القرطبي في تفسيره أن الله علّم أنبياءه الصنائع، ومن ذلك أن نبي الله نوحاً عليه السلام كان:","options":["حراثاً","خياطاً","نجاراً","يصنع الدروع والخوص"],"correctIndex":2,"explanation":"نص الكتاب (ص7): قال القرطبي رحمه الله: وقد أخبر الله تعالى عن نبيه داود عليه السلام أنه كان يصنع الدروع والخوص وكان يأكل من عمل يده، وكان آدم حراثاً ونوح نجاراً.","order_num":65},{"id":"SP_P5","num":5,"section":"practice","section_label":"الاختبار التجريبي الجديد (س5)","unit_num":2,"priority":9,"unit":"الوحدة الثانية: مفهوم المهنة وأهميتها (الأولوية 9)","topic":"عمل الأنبياء والتكسب","question":"قال ابن حجر رحمه الله إن الحكمة في تخصيص داود عليه السلام بالذكر في الأكل من عمل يده أنه:","options":["كان محتاجاً لقوت عياله لكثرتهم","لم يكن في زمانه مهنة سوى صناعة الدروع","أول من عمل بالتجارة والمضاربة","لم يكن من الحاجة لأنه كان خليفة في الأرض وإنما ابتغى الأكل من الطريق الأفضل"],"correctIndex":3,"explanation":"نص الكتاب (ص8): قال ابن حجر رحمه الله: والحكمة في تخصيص داود عليه السلام بالذكر أن اقتصاره في أكله على ما يعمله بيده لم يكن من الحاجة؛ لأنه كان خليفة في الأرض، وإنما ابتغى الأكل من طريق الأفضل.","order_num":66},{"id":"SP_P6","num":6,"section":"practice","section_label":"الاختبار التجريبي الجديد (س6)","unit_num":2,"priority":9,"unit":"الوحدة الثانية: مفهوم المهنة وأهميتها (الأولوية 9)","topic":"مكانة المهنة والتجارب الدولية","question":"الدولة التي حققت قفزة شاملة بتطوير التعليم وتدريب العمالة حتى باتت القوة الاقتصادية العاشرة عالمياً في أقل من خمسين عاماً هي:","options":["اليابان","سنغافورة","ماليزيا","كوريا الجنوبية"],"correctIndex":3,"explanation":"نص الكتاب (ص6): باتت كوريا الجنوبية تحتل موقعاً مرموقاً في الاقتصاد الدولي إذ تعد القوة الاقتصادية العاشرة في العالم في فترة زمنية لا تتجاوز خمسين عاماً.","order_num":67},{"id":"SP_R6","num":46,"section":"recall","section_label":"استرجاع نشط ومقارنات (س6)","unit_num":2,"priority":9,"unit":"الوحدة الثانية: مفهوم المهنة وأهميتها (الأولوية 9)","topic":"تعريف المهنة لغة واصطلاحاً","question":"ما تعريف (المهنة) لغةً واصطلاحاً في الكتاب؟","options":["لغةً: التساوي والمماثلة؛ واصطلاحاً: الأداء المتكامل من إنسان محترف في أي مجال عملي","لغةً: الحذق بالخدمة والعمل ونحوه؛ واصطلاحاً: نشاط يتخذه الشخص وسيلة للاكتساب بالطرق المشروعة","لغةً: السجية والطبع؛ واصطلاحاً: السلوكيات الفاضلة التي يتحلى بها الموظفون","لغةً: الإحكام؛ واصطلاحاً: تحويل الخطط والاستراتيجيات إلى نتائج وإنجازات"],"correctIndex":1,"explanation":"نص الكتاب (ص6): المهنة لغة: الحذق بالخدمة والعمل ونحوه؛ واصطلاحاً: نشاط يتخذه الشخص وسيلة للاكتساب بالطرق المشروعة.","order_num":68},{"id":"SP_R7","num":47,"section":"recall","section_label":"استرجاع نشط ومقارنات (س7)","unit_num":2,"priority":9,"unit":"الوحدة الثانية: مفهوم المهنة وأهميتها (الأولوية 9)","topic":"وسائل علاج البطالة الست","question":"أيُّ قائمة مما يلي تجمع (وسائل علاج مشكلة البطالة الست) الواردة في الكتاب؟","options":["تنمية الرقابة الذاتية، والقدوة القيادية، واللوائح الأخلاقية، والتقييم المستمر، والرضا الوظيفي، والإعلام","الكسب المشروع، وتأمين حاجات المحتاجين، والحرز وصيانة المال، ومصادرة الأموال المحرمة","بيان نوع العمل، وبيان مدته، وتحديد أجرته، وعدم خطورته على العامل","تأهيل الشباب، والاستخدام الأمثل للموارد، والقروض الحسنة، وتوزيع الثروات بعدل، ومنع الاحتكار، ونشر المفهوم الشرعي للمهن"],"correctIndex":3,"explanation":"نص الكتاب (ص8–9): وسائل علاج البطالة ست: تأهيل الشباب لسوق العمل، الاستخدام الأمثل للموارد المتاحة، القروض الحسنة، توزيع الثروات والدخول، منع الاحتكار، ونشر المفهوم الشرعي الصحيح حيال المهن.","order_num":69},{"id":"SP_P33","num":33,"section":"practice","section_label":"الاختبار التجريبي الجديد (س33)","unit_num":9,"priority":10,"unit":"الوحدة التاسعة: أخلاقيات المهنة في الحضارة الإسلامية (الأولوية 10)","topic":"كتب التراث في أخلاقيات التعليم","question":"مؤلف كتاب (جامع بيان العلم وفضله وما ينبغي في روايته وحمله) من كتب التراث في أخلاقيات التعليم هو الإمام:","options":["أبو إسحاق الرهاوي (ت 319هـ)","ابن جماعة (ت 733هـ)","الخطيب البغدادي (ت 463هـ)","ابن عبد البر (ت 328هـ)"],"correctIndex":3,"explanation":"نص الكتاب (ص33): كتاب (جامع بيان العلم وفضله وما ينبغي في روايته وحمله) للإمام ابن عبد البر (ت 328هـ).","order_num":70},{"id":"SP_P34","num":34,"section":"practice","section_label":"الاختبار التجريبي الجديد (س34)","unit_num":9,"priority":10,"unit":"الوحدة التاسعة: أخلاقيات المهنة في الحضارة الإسلامية (الأولوية 10)","topic":"آداب العالم في درسه لابن جماعة","question":"وضع الإمام ابن جماعة للمعلم آداباً يتحلى بها، فذكر من (آداب العالم في درسه) قوله: «أن يصون مجلسه عن اللغط؛ فإن...»:","options":["اللغط يذهب الهيبة فقط","الغلط تحت اللغط","الكثرة تغلب الفصاحة","الصمت أبلغ من الكلام"],"correctIndex":1,"explanation":"نص الكتاب (ص33): آداب العالم في درسه عند ابن جماعة: 2- أن يصون مجلسه عن اللغط: فإن الغلط تحت اللغط وعن رفع الأصوات.","order_num":71},{"id":"SP_P35","num":35,"section":"practice","section_label":"الاختبار التجريبي الجديد (س35)","unit_num":9,"priority":10,"unit":"الوحدة التاسعة: أخلاقيات المهنة في الحضارة الإسلامية (الأولوية 10)","topic":"أخلاقيات مهنة الطب","question":"القائل في إتقان مهنة الطب: «وليتق الله المتطبب ولا يخاطر فليس عن الأنفس عوض...» هو:","options":["علي بن رضوان المصري","ابن أبي أصيبعة","يعقوب بن إسحاق الكندي","أبو بكر الخلال"],"correctIndex":2,"explanation":"نص الكتاب (ص34): يقول يعقوب بن إسحاق الكندي: وليتق الله المتطبب ولا يخاطر فليس عن الأنفس عوض، وكما يحب أن يقال إنه كان سبب عافية العليل فليحذر أن يقال إنه كان سبب تلفه وموته.","order_num":72},{"id":"SP_P36","num":36,"section":"practice","section_label":"الاختبار التجريبي الجديد (س36)","unit_num":9,"priority":10,"unit":"الوحدة التاسعة: أخلاقيات المهنة في الحضارة الإسلامية (الأولوية 10)","topic":"كتب التراث في أخلاقيات الطب","question":"من الكتب التي أُلفت (خاصةً واستقلالاً) في آداب مهنة الطب، لا ضمناً داخل كتاب عام:","options":["نهاية الرتبة في طلب الحسبة للشيرازي","أدب الطبيب لأبي إسحاق الرهاوي","عيون الأنباء في طبقات الأطباء لابن أبي أصيبعة","المدخل لابن الحاج"],"correctIndex":1,"explanation":"نص الكتاب (ص34): ومن الكتب التي ألفت خاصة في هذا المجال: 1- أدب الطبيب لأبي إسحاق بن علي الرهاوي (ت 319هـ)، 2- رسالة الشيرازي؛ أما المدخل وعيون الأنباء فتضمناها ضمن موضوعات أوسع.","order_num":73},{"id":"SP_P37","num":37,"section":"practice","section_label":"الاختبار التجريبي الجديد (س37)","unit_num":9,"priority":10,"unit":"الوحدة التاسعة: أخلاقيات المهنة في الحضارة الإسلامية (الأولوية 10)","topic":"مجالات ومهمات الحسبة","question":"تتولى مهام الحسبة في (الأخلاق العامة والعبادات ضمن الجانب الديني) في المملكة كما ذكر الكتاب:","options":["وزارة الشؤون الإسلامية وهيئة الأمر بالمعروف والنهي عن المنكر","المحاكم العمالية وهيئات تسوية الخلافات","ديوان المراقبة العامة ووزارة المالية","وزارة التجارة والبلديات"],"correctIndex":0,"explanation":"نص الكتاب (ص36): الاحتساب في الأخلاق العامة... ويتولى مهام الحسبة في هذا الجانب وزارة الشؤون الإسلامية وهيئة الأمر بالمعروف والنهي عن المنكر.","order_num":74},{"id":"SP_R34","num":74,"section":"recall","section_label":"استرجاع نشط ومقارنات (س34)","unit_num":9,"priority":10,"unit":"الوحدة التاسعة: أخلاقيات المهنة في الحضارة الإسلامية (الأولوية 10)","topic":"كتب أخلاقيات المهنة في الحضارة الإسلامية","question":"في أي نوع من كتب التراث الإسلامي نجد (أكثر) أخلاقيات المهنة؟","options":["في كتب التراجم والأنساب","في كتب الفلك والمنطق","في كتب النحو والبلاغة","في كتب الحسبة"],"correctIndex":3,"explanation":"نص الكتاب (ص35) والتجميعات المكررة (3 مرات): نظام الحسبة في الدولة المسلمة يشمل تعزيز أخلاقيات المهنة عند الكثير من أهل المهن، فأكثر أخلاقيات المهنة نجدها في كتب الحسبة.","order_num":75},{"id":"SP_R35","num":75,"section":"recall","section_label":"استرجاع نشط ومقارنات (س35)","unit_num":9,"priority":10,"unit":"الوحدة التاسعة: أخلاقيات المهنة في الحضارة الإسلامية (الأولوية 10)","topic":"كتب التراث الثلاثة في أخلاقيات التعليم","question":"ما الكتب التراثية الثلاثة التي أوردها الكتاب في مجال (أخلاقيات التعليم) مع مؤلفيها؟","options":["(إحياء علوم الدين) للغزالي، و(الأحكام السلطانية) للماوردي، و(المقدمة) لابن خلدون","(نهاية الرتبة) للشيرازي، و(رسالة القضاء والحسبة) لابن عبدون، و(رسالة الحسبة) لابن تيمية","(أدب الطبيب) للرهاوي، و(عيون الأنباء) لابن أبي أصيبعة، و(المدخل) لابن الحاج","(جامع بيان العلم وفضله) لابن عبد البر، و(الجامع لأخلاق الراوي وآداب السامع) للخطيب البغدادي، و(تذكرة السامع والمتكلم) لابن جماعة"],"correctIndex":3,"explanation":"نص الكتاب (ص33): الكتب التراثية الثلاثة في أخلاقيات التعليم هي: جامع بيان العلم وفضله لابن عبد البر، الجامع لأخلاق الراوي وآداب السامع للخطيب البغدادي، وتذكرة السامع والمتكلم لابن جماعة.","order_num":76},{"id":"SP_R36","num":76,"section":"recall","section_label":"استرجاع نشط ومقارنات (س36)","unit_num":9,"priority":10,"unit":"الوحدة التاسعة: أخلاقيات المهنة في الحضارة الإسلامية (الأولوية 10)","topic":"الفرق بين المدخل لابن الحاج وأدب الطبيب للرهاوي","question":"ما الفرق الدقيق بين كتاب (المدخل لابن الحاج) وكتاب (أدب الطبيب للرهاوي) في تناول أخلاقيات الطب؟","options":["كتاب (المدخل) أُلِّف خاصةً في الطب، بينما (أدب الطبيب) كتاب عام في الفقه والحسبة","كتاب (المدخل) في أخلاقيات التعليم، و(أدب الطبيب) في الحسبة الاقتصادية","كلاهما أُلِّفا خاصةً في الجراحة والصيدلة فقط","كتاب (المدخل) كتاب عام تضمّن آداب الطبيب، بينما (أدب الطبيب للرهاوي) أُلِّف خاصةً واستقلالاً في أخلاقيات مهنة الطب"],"correctIndex":3,"explanation":"نص الكتاب (ص34): ألف ابن الحاج كتابه (المدخل) وضمنه آداب الطبيب؛ ومن الكتب التي ألفت خاصة في هذا المجال: (أدب الطبيب) لأبي إسحاق الرهاوي.","order_num":77},{"id":"SP_R37","num":77,"section":"recall","section_label":"استرجاع نشط ومقارنات (س37)","unit_num":9,"priority":10,"unit":"الوحدة التاسعة: أخلاقيات المهنة في الحضارة الإسلامية (الأولوية 10)","topic":"التفريق بين آداب المحتسب وضوابط الاحتساب","question":"كيف تفرّق بين (آداب المحتسب الثلاثة) و(ضوابط الاحتساب الستة)؟","options":["لا فرق بينهما في الكتاب فهما عنوان واحد","آداب المحتسب (3): الرفق، والتأني والصبر، والعفة عن أموال الناس؛ أما الضوابط (6): الإخلاص، وتقديم الأهم، وعدم أيلولته لمنكر أشد، والمنكرات الظاهرة، والشرع ميزان، والتدرج","آداب المحتسب هي مراقبة المكاييل والطرقات؛ وضوابط الاحتساب هي حسن الملبس وكتمان السر","آداب المحتسب ستة تشمل التدرج وتقديم الأهم؛ وضوابطه ثلاثة تشمل الرفق والعفة"],"correctIndex":1,"explanation":"نص الكتاب (ص35): آداب المحتسب ثلاثة (الرفق، التأني والصبر، العفة عن أموال الناس)؛ وضوابط الاحتساب ستة (الإخلاص والتجرد، تقديم الأهم على المهم، ألا يؤدي لمنكر أشد، الوسائل المشروعة والمنكرات الظاهرة، الشرع ميزان الحكم، التدرج).","order_num":78},{"id":"SP_P39","num":39,"section":"practice","section_label":"الاختبار التجريبي الجديد (س39)","unit_num":11,"priority":11,"unit":"الوحدة الحادية عشرة: وسائل ترسيخ أخلاقيات المهنة (الأولوية 11)","topic":"وسائل ترسيخ أخلاقيات المهنة","question":"نبّه الكتاب في وسيلة (التقييم المستمر والمحاسبة العادلة للموظفين) إلى أن الإفراط في العقوبة أو التهديد بها قد يولد:","options":["أخلاقيات زائفة","انضباطاً ذاتياً مستداماً","الرضا الوظيفي","ثقافة التنفيذ"],"correctIndex":0,"explanation":"نص الكتاب (ص40): المحاسبة والعقوبة أو التهديد بها يجب أن تكون خاصة في حق المقصر فقط فهي للردع والتهذيب وقد تولد عند الإفراط فيها أخلاقيات زائفة.","order_num":79},{"id":"SP_R39","num":79,"section":"recall","section_label":"استرجاع نشط ومقارنات (س39)","unit_num":11,"priority":11,"unit":"الوحدة الحادية عشرة: وسائل ترسيخ أخلاقيات المهنة (الأولوية 11)","topic":"ثقافة التنفيذ وعقبات الالتزام الخمس","question":"ما تعريف (ثقافة التنفيذ) وما العقبات الخمس أمام التزام الموظف بأخلاقيات المهنة؟","options":["تحويل المفاهيم والقيم والخطط إلى نتائج وإنجازات؛ والعقبات: ضعف الحس الديني والوطني، وغياب القدوة، وفقدان التعاون، وعدم تطبيق العقوبات، والتركيز على الربح","تقبل الفرد لعمله بسعادة؛ والعقبات: أسباب ضعف الإتقان الأربعة فقط","تنفيذ الأوامر بلا نقاش؛ والعقبات: قلة الرواتب، وطول الدوام، ونقص المكاتب، وكثرة المراجعين، وصعوبة التقنية","صياغة اللوائح النظرية؛ والعقبات: ضعف التخطيط، وازدواجية التنظيم، وغياب الشورى، وضعف الرقابة الشعبية"],"correctIndex":0,"explanation":"نص الكتاب (ص39): ثقافة التنفيذ مبدأ إداري يختص بتحويل المفاهيم والقيم والخطط والاستراتيجيات إلى نتائج وإنجازات؛ والعقبات خمس في ص39.","order_num":80},{"id":"SP_P38","num":38,"section":"practice","section_label":"الاختبار التجريبي الجديد (س38)","unit_num":10,"priority":12,"unit":"الوحدة العاشرة: دراسة لميثاق المهنة في بعض التخصصات (الأولوية 12)","topic":"مواد ميثاق أخلاقيات مهنة التعليم","question":"في المادة الخامسة من ميثاق أخلاقيات مهنة التعليم (المعلم وطلابه)، وُصفت العلاقة بين المعلم وطلابه بأن (حارسها) هو:","options":["الحزم الضروري","المجاملة الدائمة","العقاب البدني والنفسي","الرقابة الخارجية"],"correctIndex":0,"explanation":"نص الكتاب (ص38): المادة الخامسة (المعلم وطلابه): العلاقة بينهم لحمتها الرغبة في نفعهم، وسداها الشفقة عليهم والبر بهم، أساسها المودة الحانية، وحارسها الحزم الضروري.","order_num":81},{"id":"SP_R38","num":78,"section":"recall","section_label":"استرجاع نشط ومقارنات (س38)","unit_num":10,"priority":12,"unit":"الوحدة العاشرة: دراسة لميثاق المهنة في بعض التخصصات (الأولوية 12)","topic":"ميثاق أخلاقيات مهنة التعليم","question":"متى اعتُمد (ميثاق أخلاقيات مهنة التعليم) بالمملكة وكم عدد مواده ولماذا اختير للدراسة؟","options":["عام 1440هـ من مقدمة و10 مواد؛ واختير لصلته بالرقابة المالية","عام 1435هـ من 12 مادة؛ واختير لكونه الميثاق الوحيد المكتوب باللغة العربية","بالتوجيه السامي (211/م ب) في 1427/1/8هـ، ويتكون من مقدمة و8 مواد؛ واختير لأنه أوسع مجالات التوظيف ولحاجة غير المتخصص إليه","عام 1420هـ من 5 مواد؛ واختير لارتباطه بالجامعات الأهلية فقط"],"correctIndex":2,"explanation":"نص الكتاب (ص37): اعتمد بالتوجيه السامي رقم 211/م ب في 1427/1/8هـ وتضمن مقدمة وثمان مواد؛ وسبب اختياره أنه أوسع مجالات التوظيف في بلادنا ولحاجة غير المتخصص لمعرفته.","order_num":82}];
+    const LETTERS_AR = ['أ', 'ب', 'ج', 'د'];
+    const LETTERS_EN = ['A', 'B', 'C', 'D'];
+    const STORAGE_KEY = 'salm107_studypack_answers_v1';
+
+    let answersState = {};
+    let isShuffled = false;
+    let working = [];
+    let filtered = [];
+    let fontSizePx = 16;
+
+    function initSaved() {
+      try {
+        const savedTheme = localStorage.getItem('salm107_quiz_theme') || 'light';
+        syncThemeButtons(savedTheme);
+        const savedFs = parseInt(localStorage.getItem('salm107_quiz_fontsize') || '16', 10);
+        if (!isNaN(savedFs) && savedFs >= 13 && savedFs <= 22) fontSizePx = savedFs;
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) answersState = JSON.parse(raw) || {};
+      } catch (e) { answersState = {}; }
+    }
+
+    function persistAnswers() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(answersState)); } catch (e) {}
+    }
+
+    function setTheme(name) {
+      document.documentElement.setAttribute('data-theme', name);
+      syncThemeButtons(name);
+      try { localStorage.setItem('salm107_quiz_theme', name); } catch (e) {}
+    }
+
+    function syncThemeButtons(active) {
+      document.querySelectorAll('[data-set-theme]').forEach(b => {
+        b.classList.toggle('active', b.getAttribute('data-set-theme') === active);
+      });
+    }
+
+    function changeFontSize(delta) {
+      fontSizePx = Math.min(22, Math.max(13, fontSizePx + delta));
+      document.documentElement.style.setProperty('--base-font', fontSizePx + 'px');
+      try { localStorage.setItem('salm107_quiz_fontsize', String(fontSizePx)); } catch (e) {}
+    }
+
+    function setViewMode(mode) {
+      document.querySelectorAll('[data-tab]').forEach(b => {
+        b.classList.toggle('active', b.getAttribute('data-tab') === mode);
+      });
+      document.getElementById('notesSection').style.display = (mode === 'quiz') ? 'none' : '';
+      document.getElementById('quizSection').style.display = (mode === 'notes') ? 'none' : '';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function populateFilters() {
+      const uSel = document.getElementById('unitFilter');
+      const byPrio = new Map();
+      PACK_QUESTIONS.forEach(q => {
+        if (!byPrio.has(q.unit_num)) {
+          byPrio.set(q.unit_num, { priority: q.priority, title: q.unit, count: 0 });
+        }
+        byPrio.get(q.unit_num).count++;
+      });
+      Array.from(byPrio.entries())
+        .sort((a, b) => a[1].priority - b[1].priority)
+        .forEach(([unum, info]) => {
+          const opt = document.createElement('option');
+          opt.value = String(unum);
+          opt.textContent = info.title + ' (' + info.count + ' سؤال)';
+          uSel.appendChild(opt);
+        });
+      populateTopics('all');
+    }
+
+    function populateTopics(uVal) {
+      const tSel = document.getElementById('topicFilter');
+      const prev = tSel.value;
+      tSel.innerHTML = '<option value="all">جميع الموضوعات</option>';
+      const counts = new Map();
+      PACK_QUESTIONS.forEach(q => {
+        if (uVal !== 'all' && String(q.unit_num) !== uVal) return;
+        counts.set(q.topic, (counts.get(q.topic) || 0) + 1);
+      });
+      Array.from(counts.entries()).forEach(([tp, cnt]) => {
+        const opt = document.createElement('option');
+        opt.value = tp;
+        opt.textContent = tp + ' (' + cnt + ')';
+        tSel.appendChild(opt);
+      });
+      if ([...tSel.options].some(o => o.value === prev)) tSel.value = prev;
+    }
+
+    function onUnitChange() {
+      populateTopics(document.getElementById('unitFilter').value);
+      applyFilters();
+    }
+
+    function esc(s) {
+      return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function buildCard(q, idxNum) {
+      const st = answersState[q.id] || { chosen: null, revealed: false };
+      const answered = (st.chosen !== null && st.chosen !== undefined) || st.revealed;
+      const right = (st.chosen !== null && st.chosen !== undefined && st.chosen === q.displayCorrectIndex);
+      const wrong = (st.chosen !== null && st.chosen !== undefined && st.chosen !== q.displayCorrectIndex);
+
+      const card = document.createElement('article');
+      card.className = 'q-card' + (right ? ' state-correct' : (wrong ? ' state-wrong' : ''));
+      card.id = 'spcard-' + q.id;
+
+      let optsHtml = '';
+      q.displayOptions.forEach((txt, i) => {
+        let cls = 'opt-btn';
+        let icon = '';
+        if (answered) {
+          if (i === q.displayCorrectIndex) {
+            cls += ' is-correct';
+            icon = '<span class="opt-icon">✓</span>';
+          } else if (st.chosen === i) {
+            cls += ' is-wrong';
+            icon = '<span class="opt-icon">✗</span>';
+          }
+        }
+        optsHtml += `
+          <button type="button" class="${cls}" ${answered ? 'disabled' : ''} onclick="chooseOpt('${q.id}', ${i})">
+            <span class="opt-letter" title="${LETTERS_EN[i]}">${LETTERS_AR[i]}</span>
+            <span class="opt-text">${esc(txt)}</span>
+            ${icon}
+          </button>
+        `;
+      });
+
+      const statusLbl = right
+        ? '<span style="color:var(--correct-border);font-weight:800;font-size:0.84rem;">✓ إجابة صحيحة</span>'
+        : (wrong
+            ? '<span style="color:var(--wrong-border);font-weight:800;font-size:0.84rem;">✗ إجابة خاطئة</span>'
+            : (st.revealed ? '<span style="color:var(--text-muted);font-weight:700;font-size:0.82rem;">تم إظهار الإجابة</span>' : '<span></span>'));
+
+      const btnAction = !answered
+        ? `<button type="button" class="show-ans-btn" onclick="showAns('${q.id}')">👁️ عرض الإجابة والشرح</button>`
+        : `<button type="button" class="retry-one-btn" onclick="retryOne('${q.id}')">إعادة محاولة هذا السؤال</button>`;
+
+      const expBox = answered
+        ? `<div class="explanation-box"><span class="explanation-title">📖 الشرح من ملخص الكتاب:</span>${esc(q.explanation)}</div>`
+        : '';
+
+      card.innerHTML = `
+        <div class="q-meta">
+          <div class="q-tags">
+            <span class="tag">#${idxNum}</span>
+            <span class="tag tag-priority">الأولوية ${q.priority}</span>
+            <span class="tag">${esc(q.topic)}</span>
+          </div>
+          <span class="tag">${esc(q.section_label)}</span>
+        </div>
+        <p class="q-stem">${esc(q.question)}</p>
+        <div class="options-list">${optsHtml}</div>
+        <div class="q-footer">${statusLbl}${btnAction}</div>
+        ${expBox}
+      `;
+      return card;
+    }
+
+    function applyFilters() {
+      const secVal = document.getElementById('secFilter').value;
+      const uVal = document.getElementById('unitFilter').value;
+      const tVal = document.getElementById('topicFilter').value;
+      const query = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+
+      filtered = working.filter(q => {
+        const st = answersState[q.id];
+        if (secVal === 'practice' && q.section !== 'practice') return false;
+        if (secVal === 'recall' && q.section !== 'recall') return false;
+        if (secVal === 'wrong_only') {
+          if (!st || st.chosen === null || st.chosen === undefined || st.chosen === q.displayCorrectIndex) return false;
+        }
+        if (secVal === 'unanswered') {
+          if (st && (st.chosen !== null || st.revealed)) return false;
+        }
+        if (uVal !== 'all' && String(q.unit_num) !== uVal) return false;
+        if (tVal !== 'all' && q.topic !== tVal) return false;
+        if (query) {
+          const hay = (q.question + ' ' + q.displayOptions.join(' ') + ' ' + q.explanation + ' ' + q.topic).toLowerCase();
+          if (!hay.includes(query)) return false;
+        }
+        return true;
+      });
+
+      const container = document.getElementById('questionsList');
+      container.innerHTML = '';
+      if (filtered.length === 0) {
+        container.innerHTML = '<div class="empty-state">لا توجد أسئلة مطابقة لخيارات التصفية الحالية.</div>';
+        updateStats();
+        return;
+      }
+
+      const frag = document.createDocumentFragment();
+      let lastUnit = null;
+      filtered.forEach((q, i) => {
+        if (!isShuffled && q.unit_num !== lastUnit) {
+          const cnt = filtered.filter(x => x.unit_num === q.unit_num).length;
+          const hdr = document.createElement('div');
+          hdr.className = 'unit-header';
+          hdr.innerHTML = `<h2>${esc(q.unit)}</h2><span class="unit-stat">${cnt} أسئلة</span>`;
+          frag.appendChild(hdr);
+          lastUnit = q.unit_num;
+        }
+        frag.appendChild(buildCard(q, i + 1));
+      });
+      container.appendChild(frag);
+      updateStats();
+    }
+
+    function refreshOneCard(qId) {
+      const idx = filtered.findIndex(x => x.id === qId);
+      if (idx === -1) return;
+      const oldEl = document.getElementById('spcard-' + qId);
+      if (oldEl) oldEl.replaceWith(buildCard(filtered[idx], idx + 1));
+    }
+
+    function chooseOpt(qId, optIdx) {
+      const st = answersState[qId];
+      if (st && ((st.chosen !== null && st.chosen !== undefined) || st.revealed)) return;
+      answersState[qId] = { chosen: optIdx, revealed: false };
+      persistAnswers();
+      refreshOneCard(qId);
+      updateStats();
+    }
+
+    function showAns(qId) {
+      answersState[qId] = { chosen: null, revealed: true };
+      persistAnswers();
+      refreshOneCard(qId);
+      updateStats();
+    }
+
+    function retryOne(qId) {
+      delete answersState[qId];
+      persistAnswers();
+      refreshOneCard(qId);
+      updateStats();
+    }
+
+    function updateStats() {
+      let scored = 0, corr = 0, wrg = 0, done = 0;
+      filtered.forEach(q => {
+        const st = answersState[q.id];
+        if (!st) return;
+        if (st.chosen !== null && st.chosen !== undefined) {
+          scored++; done++;
+          if (st.chosen === q.displayCorrectIndex) corr++; else wrg++;
+        } else if (st.revealed) {
+          done++;
+        }
+      });
+      const acc = scored > 0 ? Math.round((corr / scored) * 100) : 0;
+      const prog = filtered.length > 0 ? Math.round((done / filtered.length) * 100) : 0;
+      document.getElementById('scoreMainBadge').textContent = `النتيجة: ${corr} / ${scored} (${acc}%)`;
+      document.getElementById('correctBadge').textContent = `صحيح: ${corr}`;
+      document.getElementById('wrongBadge').textContent = `خطأ: ${wrg}`;
+      document.getElementById('completionText').textContent = `الإنجاز: ${done} من ${filtered.length} (${prog}%)`;
+      document.getElementById('progressBarFill').style.width = prog + '%';
+    }
+
+    function shuffleInPlace(arr) {
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+      }
+    }
+
+    function shuffleQuestions() {
+      isShuffled = true;
+      document.getElementById('restoreBtn').style.display = '';
+      shuffleInPlace(working);
+      working.forEach(q => {
+        const st = answersState[q.id];
+        if (!st || (st.chosen === null && !st.revealed)) {
+          const pairs = q.displayOptions.map((txt, idx) => ({ txt, isC: idx === q.displayCorrectIndex }));
+          shuffleInPlace(pairs);
+          q.displayOptions = pairs.map(p => p.txt);
+          q.displayCorrectIndex = pairs.findIndex(p => p.isC);
+        }
+      });
+      applyFilters();
+    }
+
+    function restorePriorityOrder() {
+      isShuffled = false;
+      document.getElementById('restoreBtn').style.display = 'none';
+      working.sort((a, b) => a.order_num - b.order_num);
+      applyFilters();
+    }
+
+    let rstTimer = null;
+    function askReset() {
+      const btn = document.getElementById('confirmResetBtn');
+      btn.style.display = '';
+      if (rstTimer) clearTimeout(rstTimer);
+      rstTimer = setTimeout(() => { btn.style.display = 'none'; }, 4500);
+    }
+
+    function doResetNow() {
+      document.getElementById('confirmResetBtn').style.display = 'none';
+      filtered.forEach(q => { delete answersState[q.id]; });
+      persistAnswers();
+      applyFilters();
+    }
+
+    initSaved();
+    populateFilters();
+    working = PACK_QUESTIONS.map(q => ({
+      ...q,
+      displayOptions: q.options.slice(),
+      displayCorrectIndex: q.correctIndex
+    }));
+    applyFilters();
+  </script>
+</body>
+</html>
